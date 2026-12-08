@@ -8,6 +8,31 @@
 
 <style>
 
+#controleMusica{
+    position:fixed;
+    top:55px;
+    left:15px;
+    z-index:99999;
+    display:flex;
+    gap:8px;
+}
+
+#controleMusica button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.9);
+    color:#333;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 0 10px rgba(0,0,0,.25);
+}
+
+#controleMusica button:hover{
+    transform:scale(1.08);
+}
+    
 #luzesNatal{
     position:fixed;
     top:0;
@@ -309,6 +334,17 @@ button:hover{
 <body>
     
 <div id="luzesNatal"></div>
+
+    
+<div id="controleMusica">
+    <button onclick="pausarMusica()">
+        ⏸️
+    </button>
+    <button onclick="reiniciarMusica()">
+        🔄
+    </button>
+</div>
+
     
 <audio id="musica" loop>
     <source src="musicas/Heaven.mp3" type="audio/mpeg">
@@ -490,7 +526,19 @@ document
 
 });
 
+function pausarMusica(){
+    document
+    .getElementById("musica")
+    .pause();
+}
 
+function reiniciarMusica(){
+    const musica =
+    document.getElementById("musica");
+    musica.currentTime = 0;
+    musica.play();
+}
+    
 /* ÁLBUM */
 
 const momentos = [
