@@ -347,6 +347,115 @@ button:hover{
 @keyframes rastroCoracao{
     to{ transform:translate(-50%, -22px) scale(.35); opacity:0; }
 }
+
+/* Fotos estilo Polaroid ao lado da carta */
+.carta-layout{
+    display:none;
+    align-items:center;
+    gap:10px;
+    width:100%;
+}
+
+.carta-layout.visivel{ display:flex; }
+
+.carta-layout .carta{
+    display:block;
+    flex:1;
+    min-width:0;
+}
+
+.acesso-fotos{
+    flex:0 0 46px;
+    display:flex;
+    justify-content:center;
+}
+
+.acesso-fotos button{
+    width:46px;
+    min-height:52px;
+    padding:6px;
+    border-radius:16px;
+    background:#ffd700;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+    font-size:1.15rem;
+}
+
+#modalRetratos{
+    position:fixed;
+    inset:0;
+    z-index:100001;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(0,0,0,.86);
+}
+
+.retratos-conteudo{
+    width:min(560px,100%);
+    max-height:90dvh;
+    overflow-y:auto;
+    padding:20px;
+    border-radius:22px;
+    background:rgba(30,20,20,.96);
+    text-align:center;
+    box-shadow:0 12px 40px rgba(0,0,0,.45);
+}
+
+.retratos-cabecalho{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.retratos-cabecalho h2{ color:#ffd700; font-size:1.35rem; }
+.retratos-cabecalho button{ padding:8px 13px; background:white; }
+
+.retratos-grade{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:14px;
+}
+
+.polaroid{
+    margin:0;
+    padding:9px 9px 24px;
+    background:#fffdf5;
+    color:#333;
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+
+.polaroid:nth-child(odd){ transform:rotate(-3deg); }
+.polaroid:nth-child(even){ transform:rotate(3deg); }
+
+.polaroid img{
+    display:block;
+    width:100%;
+    height:clamp(190px, 38vh, 330px);
+    object-fit:cover;
+    border-radius:2px;
+}
+
+.polaroid figcaption{
+    padding-top:10px;
+    font-family:Georgia,serif;
+    font-size:.9rem;
+}
+
+@media (max-width:600px){
+    .carta-layout{ gap:6px; align-items:stretch; }
+    .acesso-fotos{ flex-basis:38px; align-items:center; }
+    .acesso-fotos button{ width:38px; min-height:48px; padding:4px; font-size:1rem; }
+    .carta-layout .carta{ padding:20px 12px; }
+    .retratos-conteudo{ padding:16px 12px; }
+    .retratos-grade{ gap:10px; }
+    .polaroid{ padding:7px 7px 18px; }
+    .polaroid img{ height:clamp(170px, 32vh, 260px); }
+    .polaroid figcaption{ font-size:.78rem; }
+}
 /* Ajustes para celulares */
 @media (max-width: 600px){
     html{ min-height:100%; }
@@ -573,27 +682,46 @@ onclick="proximo()">
 
 </div>
 
-<div
-class="card carta"
-id="carta">
+<div class="carta-layout" id="cartaLayout">
 
-<h2>💌 Para Michelly</h2>
+    <div class="acesso-fotos">
+        <button type="button" aria-label="Ver os dois primeiros retratos" onclick="mostrarRetratos('esquerda')">📷</button>
+    </div>
 
-<p id="textoCarta"></p>
+    <div class="card carta" id="carta">
+        <h2>💌 Para Michelly</h2>
+        <p id="textoCarta"></p>
+        <button id="btnSurpresa" style="display:none;" onclick="mostrarSurpresa()">
+            ❤️ Uma Última Surpresa ❤️
+        </button>
+    </div>
 
-<br><br>
-
-<button
-id="btnSurpresa"
-style="display:none;"
-onclick="mostrarSurpresa()">
-❤️ Uma Última Surpresa ❤️
-</button>
+    <div class="acesso-fotos">
+        <button type="button" aria-label="Ver os dois últimos retratos" onclick="mostrarRetratos('direita')">📷</button>
+    </div>
 
 </div>
 
 </div>
     
+<div id="modalRetratos" role="dialog" aria-modal="true" aria-labelledby="tituloRetratos" onclick="if(event.target===this) fecharRetratos()">
+    <div class="retratos-conteudo">
+        <div class="retratos-cabecalho">
+            <h2 id="tituloRetratos">Nossas lembranças ❤️</h2>
+            <button type="button" aria-label="Fechar fotos" onclick="fecharRetratos()">✕</button>
+        </div>
+        <div class="retratos-grade">
+            <figure class="polaroid">
+                <img id="retratoA" src="" alt="Retrato nosso">
+                <figcaption>Um momento especial ❤️</figcaption>
+            </figure>
+            <figure class="polaroid">
+                <img id="retratoB" src="" alt="Mais uma lembrança nossa">
+                <figcaption>Para guardar no coração ❤️</figcaption>
+            </figure>
+        </div>
+    </div>
+</div>
 <div id="surpresaFinal">
     <div class="surpresa-conteudo">
         <h1>🎄❤️🎁❤️🎄</h1>
@@ -624,7 +752,25 @@ onclick="mostrarSurpresa()">
     
 <script>
 
-    //Surpresa
+    function mostrarRetratos(lado){
+    const fotos = lado === "esquerda"
+        ? ["fotos/retrato1.jpg", "fotos/retrato2.jpg"]
+        : ["fotos/retrato3.jpg", "fotos/retrato4.jpg"];
+
+    document.getElementById("retratoA").src = fotos[0];
+    document.getElementById("retratoB").src = fotos[1];
+    document.getElementById("modalRetratos").style.display = "flex";
+}
+
+function fecharRetratos(){
+    document.getElementById("modalRetratos").style.display = "none";
+}
+
+document.addEventListener("keydown", (evento) => {
+    if(evento.key === "Escape") fecharRetratos();
+});
+
+//Surpresa
     function mostrarSurpresa(){
     document
     .getElementById("surpresaFinal")
@@ -837,9 +983,7 @@ function proximo(){
         .getElementById("album")
         .style.display="none";
 
-        document
-        .getElementById("carta")
-        .style.display="block";
+        document.getElementById("cartaLayout").classList.add("visivel");
 
         explosaoDeCoracoes();
         
