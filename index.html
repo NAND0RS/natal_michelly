@@ -7,6 +7,36 @@
 <title>Feliz Natal Michelly ❤️</title>
 
 <style>
+
+    #surpresaFinal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    text-align:center;
+}
+
+.surpresa-conteudo{
+    max-width:700px;
+    padding:30px;
+    color:white;
+    animation:fade 2s;
+}
+
+.surpresa-conteudo h2{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#ffd700;
+}
+
+.surpresa-conteudo p{
+    font-size:1.4rem;
+    line-height:1.8;
+}
+
     
 #contador{
     margin-top:15px;
@@ -328,13 +358,13 @@ id="carta">
 target="_blank"
 href="https://www.youtube.com/results?search_query=Bryan+Adams+Heaven">
 
+<br><br>
+
 <button
-id="btnMusica"
-class="musica"
-style="display:none;">
-
-🎵 Ouvir Nossa Música
-
+id="btnSurpresa"
+style="display:none;"
+onclick="mostrarSurpresa()">
+❤️ Uma Última Surpresa ❤️
 </button>
 
 </a>
@@ -345,21 +375,25 @@ style="display:none;">
 
 <script>
 
+    //Surpresa
+    function mostrarSurpresa(){
+    document
+    .getElementById("surpresaFinal")
+    .style.display="flex";
+    explosaoGigante();
+}
+
+    //Contador
 window.onload = function(){
-
     const dataNamoro = new Date(2026, 5, 12);
-
     const hoje = new Date();
-
     const diasJuntos = Math.floor(
         (hoje - dataNamoro)
         /
         (1000 * 60 * 60 * 24)
     );
-
     document.getElementById("contador").innerHTML =
     `❤️ Juntos há ${diasJuntos} dias ❤️`;
-
 };
     
 /* TELA INICIAL */
@@ -594,7 +628,7 @@ function escreverCarta(){
             clearInterval(intervalo);
 
             document
-            .getElementById("btnMusica")
+            .getElementById("btnSurpresa")
             .style.display="inline-block";
 
         }
@@ -602,6 +636,33 @@ function escreverCarta(){
     },40);
 }
 
+    //Supresa final
+<div id="surpresaFinal">
+
+    <div class="surpresa-conteudo">
+
+        <h1>❤️</h1>
+
+        <h2>Michelly</h2>
+
+        <p>
+
+        Entre todos os presentes
+        que eu poderia desejar neste Natal,
+
+        você continua sendo
+        o meu favorito.
+
+        <br><br>
+
+        Eu te amo ❤️
+
+        </p>
+
+    </div>
+
+</div>
+    
 /* NEVE */
 
 for(let i=0;i<70;i++){
