@@ -8,6 +8,26 @@
 
 <style>
 
+<div id="painelFotos">
+
+    <div class="polaroid rotacao1">
+        <img src="fotos/retrato1.jpg">
+    </div>
+
+    <div class="polaroid rotacao2">
+        <img src="fotos/retrato2.jpg">
+    </div>
+
+    <div class="polaroid rotacao3">
+        <img src="fotos/retrato3.jpg">
+    </div>
+
+    <div class="polaroid rotacao4">
+        <img src="fotos/retrato4.jpg">
+    </div>
+
+</div>
+    
 #controleMusica{
     position:fixed;
     top:70px;
@@ -432,6 +452,13 @@ onclick="proximo()">
 
 </div>
 
+<div id="painelCarta">
+<button
+    class="setaCarta"
+    onclick="mostrarFotosEsquerda()">
+    ⬅️
+</button>
+    
 <div
 class="card carta"
 id="carta">
@@ -450,6 +477,34 @@ onclick="mostrarSurpresa()">
 </button>
 
 </div>
+
+<button
+    class="setaCarta"
+    onclick="mostrarFotosDireita()">
+    ➡️
+</button>
+
+</div>
+    
+</div>
+
+<div id="painelFotos">
+
+    <div class="polaroid rotacao1">
+        <img src="fotos/retrato1.jpg">
+    </div>
+
+    <div class="polaroid rotacao2">
+        <img src="fotos/retrato2.jpg">
+    </div>
+
+    <div class="polaroid rotacao3">
+        <img src="fotos/retrato3.jpg">
+    </div>
+
+    <div class="polaroid rotacao4">
+        <img src="fotos/retrato4.jpg">
+    </div>
 
 </div>
     
@@ -778,6 +833,64 @@ function escreverCarta(){
         }
 
     },40);
+}
+
+let fotosAbertas = false;
+
+function mostrarFotosDireita(){
+
+    const painel =
+    document.getElementById("painelFotos");
+
+    const carta =
+    document.getElementById("carta");
+
+    if(fotosAbertas){
+
+        painel.classList.remove("fotosVisiveis");
+
+        carta.style.transform =
+        "translateX(0) scale(1)";
+
+        fotosAbertas = false;
+
+        return;
+    }
+
+    painel.classList.add("fotosVisiveis");
+
+    carta.style.transform =
+    "translateX(-120px) scale(.92)";
+
+    fotosAbertas = true;
+}
+
+function mostrarFotosEsquerda(){
+
+    const painel =
+    document.getElementById("painelFotos");
+
+    const carta =
+    document.getElementById("carta");
+
+    if(fotosAbertas){
+
+        painel.classList.remove("fotosVisiveis");
+
+        carta.style.transform =
+        "translateX(0) scale(1)";
+
+        fotosAbertas = false;
+
+        return;
+    }
+
+    painel.classList.add("fotosVisiveis");
+
+    carta.style.transform =
+    "translateX(120px) scale(.92)";
+
+    fotosAbertas = true;
 }
     
 /* NEVE */
