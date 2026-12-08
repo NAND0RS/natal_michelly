@@ -354,10 +354,6 @@ id="carta">
 
 <p id="textoCarta"></p>
 
-<a
-target="_blank"
-href="https://www.youtube.com/results?search_query=Bryan+Adams+Heaven">
-
 <br><br>
 
 <button
@@ -367,16 +363,13 @@ onclick="mostrarSurpresa()">
 ❤️ Uma Última Surpresa ❤️
 </button>
 
-</a>
-
 </div>
 
 </div>
-
-    //Supresa final
+    
 <div id="surpresaFinal">
     <div class="surpresa-conteudo">
-        <h1>❤️</h1>
+        <h1>🎄❤️🎁❤️🎄</h1>
         <h2>Michelly</h2>
         <p>
         Entre todos os presentes
@@ -391,6 +384,11 @@ onclick="mostrarSurpresa()">
 
         </p>
 
+        <button
+        onclick="fecharSurpresa()">
+        ❤️ Voltar ❤️
+        </button>
+        
     </div>
 </div>
     
@@ -404,6 +402,13 @@ onclick="mostrarSurpresa()">
     explosaoDeCoracoes();
 }
 
+    function fecharSurpresa(){
+    document
+    .getElementById("surpresaFinal")
+    .style.display = "none";
+
+}
+    
     //Contador
 window.onload = function(){
     const dataNamoro = new Date(2026, 5, 12);
