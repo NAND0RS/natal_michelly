@@ -8,15 +8,6 @@
 
 <style>
 
-#galeriaEsquerda,
-#galeriaDireita{
-    display:none;
-}
-    
-#areaCarta{
-    display:none;
-}
-    
 #controleMusica{
     position:fixed;
     top:70px;
@@ -194,11 +185,12 @@ body{
 
 .container{
     width:90%;
-    max-width:1000px;
+    max-width:700px;
     z-index:10;
 }
 
 .card{
+
     background:rgba(255,255,255,.12);
     backdrop-filter:blur(12px);
     border-radius:25px;
@@ -207,11 +199,6 @@ body{
     box-shadow:0 0 30px rgba(0,0,0,.25);
 }
 
-#carta{
-    width:800px;
-    max-width:900px;
-}
-    
 h1{
     margin-bottom:15px;
 }
@@ -275,15 +262,15 @@ button:hover{
 }
 
 .carta p{
+
     text-align:left;
     white-space:pre-line;
-    line-height:2;
-    font-size:1.1rem;
-    max-width:none;
+    line-height:1.8;
     margin-bottom:25px;
 }
 
 .musica{
+
     background:#ff477e;
     color:white;
 }
@@ -333,104 +320,17 @@ button:hover{
 }
 
 @keyframes subir{
+
     from{
         transform:translateY(0);
     }
+
     to{
         transform:translateY(-120vh);
         opacity:0;
     }
 }
 
-@keyframes entrarPolaroid{
-    from{
-        opacity:0;
-        transform:translateY(50px) rotate(0deg);
-    }
-    to{
-        opacity:1;
-    }
-}
-
-.polaroid{
-    animation:entrarPolaroid .8s ease;
-}
-    
-.carta-layout{
-    align-items:center;
-    justify-content:center;
-    gap:100px;
-}
-
-.esquerda{
-    margin-right:20px;
-}
-
-.direita{
-    margin-left:20px;
-}
-    
-.galeria-lateral{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-}
-
-.polaroid:hover{
-    transform:scale(1.05);
-    z-index:999;
-}
-    
-.polaroid{
-    background:white;
-    transition:.3s;
-    padding:10px 10px 25px;
-    width:150px;
-    box-shadow:
-    0 10px 25px rgba(0,0,0,.35);
-}
-
-.polaroid img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
-    display:block;
-}
-
-.rotacao1{
-    transform:
-    rotate(-12deg)
-    translateX(20px);
-    z-index:2;
-}
-
-.rotacao2{
-    transform:
-    rotate(9deg)
-    translateX(-10px)
-    translateY(-90px);
-    z-index:1;
-}
-
-.rotacao3{
-    transform:
-    rotate(16deg)
-    translateY(-40px);
-}
-
-.rotacao4{
-    transform:
-    rotate(-14deg)
-    translateX(-30px)
-    translateY(30px);
-}
-
-@media(max-width:1200px){
-    .galeria-lateral{
-        display:none;
-    }
-}
-    
 </style>
 </head>
 <body>
@@ -533,40 +433,6 @@ onclick="proximo()">
 </div>
 
 <div
-class="carta-layout"
-id="areaCarta"
-style="display:none;">
-
-    <div
-        class="galeria-lateral esquerda"
-        id="galeriaEsquerda">
-    </div>
-    
-    <div
-        class="galeria-lateral direita"
-        id="galeriaDireita">
-    </div>
-        
-    <div class="galeria-lateral esquerda">
-        <div class="polaroid rotacao1">
-            <img src="fotos/retrato1.jpg">
-        </div>
-
-        <div class="polaroid rotacao2">
-            <img src="fotos/retrato2.jpg">
-        </div>
-
-</div>
-
-<button
-id="abrirEsquerda"
-onclick="mostrarEsquerda()">
-
-⬅️
-
-</button>    
-    
-<div
 class="card carta"
 id="carta">
 
@@ -585,26 +451,6 @@ onclick="mostrarSurpresa()">
 
 </div>
 
-    <button
-    id="abrirDireita"
-    onclick="mostrarDireita()">
-    ➡️
-    </button>
-    
-    <div class="galeria-lateral direita">
-
-        <div class="polaroid rotacao3">
-            <img src="fotos/retrato3.jpg">
-        </div>
-
-        <div class="polaroid rotacao4">
-            <img src="fotos/retrato4.jpg">
-        </div>
-
-    </div>
-
-</div>
-    
 </div>
     
 <div id="surpresaFinal">
@@ -651,56 +497,7 @@ onclick="mostrarSurpresa()">
     .style.display = "none";
 
 }
-
-function mostrarEsquerda(){
-
-    document
-    .getElementById("galeriaEsquerda")
-    .style.display = "flex";
-
-    document
-    .getElementById("galeriaDireita")
-    .style.display = "none";
-
-    document
-    .getElementById("carta")
-    .style.transform =
-    "translateX(180px) scale(.9)";
-}
-
-function mostrarDireita(){
-
-    document
-    .getElementById("galeriaDireita")
-    .style.display = "flex";
-
-    document
-    .getElementById("galeriaEsquerda")
-    .style.display = "none";
-
-    document
-    .getElementById("carta")
-    .style.transform =
-    "translateX(-180px) scale(.9)";
-}
-
-function fecharGaleria(){
-
-    document
-    .getElementById("galeriaEsquerda")
-    .style.display = "none";
-
-    document
-    .getElementById("galeriaDireita")
-    .style.display = "none";
-
-    document
-    .getElementById("carta")
-    .style.transform =
-    "translateX(0) scale(1)";
-}
     
-
     //Contador
 window.onload = function(){
     const dataNamoro = new Date(2026, 5, 12);
@@ -899,10 +696,6 @@ function proximo(){
         .getElementById("album")
         .style.display="none";
 
-        document
-        .getElementById("areaCarta")
-        .style.display="flex";
-        
         document
         .getElementById("carta")
         .style.display="block";
