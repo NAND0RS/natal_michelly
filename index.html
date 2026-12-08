@@ -8,6 +8,11 @@
 
 <style>
 
+#galeriaEsquerda,
+#galeriaDireita{
+    display:none;
+}
+    
 #areaCarta{
     display:none;
 }
@@ -532,6 +537,16 @@ class="carta-layout"
 id="areaCarta"
 style="display:none;">
 
+    <div
+        class="galeria-lateral esquerda"
+        id="galeriaEsquerda">
+    </div>
+    
+    <div
+        class="galeria-lateral direita"
+        id="galeriaDireita">
+    </div>
+        
     <div class="galeria-lateral esquerda">
         <div class="polaroid rotacao1">
             <img src="fotos/retrato1.jpg">
@@ -542,6 +557,14 @@ style="display:none;">
         </div>
 
 </div>
+
+<button
+id="abrirEsquerda"
+onclick="mostrarEsquerda()">
+
+⬅️
+
+</button>    
     
 <div
 class="card carta"
@@ -562,6 +585,12 @@ onclick="mostrarSurpresa()">
 
 </div>
 
+    <button
+    id="abrirDireita"
+    onclick="mostrarDireita()">
+    ➡️
+    </button>
+    
     <div class="galeria-lateral direita">
 
         <div class="polaroid rotacao3">
@@ -622,7 +651,56 @@ onclick="mostrarSurpresa()">
     .style.display = "none";
 
 }
+
+function mostrarEsquerda(){
+
+    document
+    .getElementById("galeriaEsquerda")
+    .style.display = "flex";
+
+    document
+    .getElementById("galeriaDireita")
+    .style.display = "none";
+
+    document
+    .getElementById("carta")
+    .style.transform =
+    "translateX(180px) scale(.9)";
+}
+
+function mostrarDireita(){
+
+    document
+    .getElementById("galeriaDireita")
+    .style.display = "flex";
+
+    document
+    .getElementById("galeriaEsquerda")
+    .style.display = "none";
+
+    document
+    .getElementById("carta")
+    .style.transform =
+    "translateX(-180px) scale(.9)";
+}
+
+function fecharGaleria(){
+
+    document
+    .getElementById("galeriaEsquerda")
+    .style.display = "none";
+
+    document
+    .getElementById("galeriaDireita")
+    .style.display = "none";
+
+    document
+    .getElementById("carta")
+    .style.transform =
+    "translateX(0) scale(1)";
+}
     
+
     //Contador
 window.onload = function(){
     const dataNamoro = new Date(2026, 5, 12);
