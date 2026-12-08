@@ -8,6 +8,10 @@
 
 <style>
 
+#areaCarta{
+    display:none;
+}
+    
 #controleMusica{
     position:fixed;
     top:70px;
@@ -333,6 +337,20 @@ button:hover{
     }
 }
 
+@keyframes entrarPolaroid{
+    from{
+        opacity:0;
+        transform:translateY(50px) rotate(0deg);
+    }
+    to{
+        opacity:1;
+    }
+}
+
+.polaroid{
+    animation:entrarPolaroid .8s ease;
+}
+    
 .carta-layout{
     display:flex;
     align-items:center;
@@ -510,7 +528,10 @@ onclick="proximo()">
 
 </div>
 
-<div class="carta-layout">
+<div
+class="carta-layout"
+id="areaCarta"
+style="display:none;">
 
     <div class="galeria-lateral esquerda">
         <div class="polaroid rotacao1">
@@ -801,6 +822,10 @@ function proximo(){
         .getElementById("album")
         .style.display="none";
 
+        document
+        .getElementById("areaCarta")
+        .style.display="flex";
+        
         document
         .getElementById("carta")
         .style.display="block";
