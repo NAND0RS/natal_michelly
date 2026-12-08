@@ -190,7 +190,6 @@ body{
 }
 
 .card{
-
     background:rgba(255,255,255,.12);
     backdrop-filter:blur(12px);
     border-radius:25px;
@@ -199,6 +198,11 @@ body{
     box-shadow:0 0 30px rgba(0,0,0,.25);
 }
 
+#carta{
+    width:700px;
+    max-width:700px;
+}
+    
 h1{
     margin-bottom:15px;
 }
@@ -333,19 +337,33 @@ button:hover{
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:40px;
+    gap:90px;
 }
 
+.esquerda{
+    margin-right:20px;
+}
+
+.direita{
+    margin-left:20px;
+}
+    
 .galeria-lateral{
     display:flex;
     flex-direction:column;
-    gap:40px;
+    gap:10px;
 }
 
+.polaroid:hover{
+    transform:scale(1.05);
+    z-index:999;
+}
+    
 .polaroid{
     background:white;
+    transition:.3s;
     padding:10px 10px 25px;
-    width:180px;
+    width:150px;
     box-shadow:
     0 10px 25px rgba(0,0,0,.35);
 }
@@ -358,16 +376,31 @@ button:hover{
 }
 
 .rotacao1{
-    transform:rotate(-8deg);
+    transform:
+    rotate(-12deg)
+    translateX(20px);
+    z-index:2;
 }
+
 .rotacao2{
-    transform:rotate(6deg);
+    transform:
+    rotate(9deg)
+    translateX(-10px)
+    translateY(-90px);
+    z-index:1;
 }
+
 .rotacao3{
-    transform:rotate(8deg);
+    transform:
+    rotate(16deg)
+    translateY(-40px);
 }
+
 .rotacao4{
-    transform:rotate(-6deg);
+    transform:
+    rotate(-14deg)
+    translateX(-30px)
+    translateY(30px);
 }
 
 @media(max-width:1200px){
