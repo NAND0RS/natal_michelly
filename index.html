@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Natal Michelly ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:
+    linear-gradient(
+        180deg,
+        #5e0000,
+        #a20000,
+        #0f5132
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* TELA INICIAL */
+
+#inicio{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(10px);
+
+    transition:.8s;
+}
+
+.inicio-card{
+
+    width:90%;
+    max-width:600px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.12);
+
+    text-align:center;
+
+    box-shadow:0 0 40px rgba(0,0,0,.4);
+}
+
+.inicio-card h1{
+    margin-bottom:20px;
+}
+
+.inicio-card p{
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+#abrirBtn{
+    background:#ffd700;
+    border:none;
+    border-radius:50px;
+    padding:15px 30px;
+    font-size:1.05rem;
+    cursor:pointer;
+}
+
+/* CONTEÚDO */
+
+.container{
+    width:90%;
+    max-width:700px;
+    z-index:10;
+}
+
+.card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 0 30px rgba(0,0,0,.25);
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+img{
+    width:100%;
+    max-height:450px;
+    object-fit:cover;
+
+    border-radius:20px;
+}
+
+.frase{
+
+    min-height:90px;
+
+    margin-top:20px;
+
+    font-size:1.15rem;
+
+    line-height:1.7;
+}
+
+.progresso{
+
+    margin-top:15px;
+
+    color:#ffd700;
+
+    font-weight:bold;
+}
+
+.botoes{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-top:20px;
+}
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:50px;
+
+    padding:12px 22px;
+
+    font-size:1rem;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.voltar{
+    background:white;
+}
+
+.proximo{
+    background:#ffd700;
+}
+
+/* CARTA */
+
+.carta{
+    display:none;
+}
+
+.carta p{
+
+    text-align:left;
+
+    white-space:pre-line;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+}
+
+.musica{
+
+    background:#ff477e;
+
+    color:white;
+}
+
+/* EFEITOS */
+
+.fade{
+    animation:fade .8s;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.neve{
+
+    position:fixed;
+
+    top:-20px;
+
+    pointer-events:none;
+
+    animation:neve linear infinite;
+}
+
+@keyframes neve{
+
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+.coracao{
+
+    position:fixed;
+
+    bottom:-20px;
+
+    pointer-events:none;
+
+    color:#ff8fab;
+
+    opacity:.6;
+
+    animation:subir linear infinite;
+}
+
+@keyframes subir{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div id="inicio">
+
+    <div class="inicio-card">
+
+        <h1>🎄 Feliz Natal Michelly ❤️</h1>
+
+        <p>
+            Preparei algo muito especial para você.
+            <br><br>
+            Cada foto guarda uma lembrança,
+            cada mensagem guarda um sentimento.
+            <br><br>
+            Abra seu presente quando estiver pronta. ❤️
+        </p>
+
+        <button id="abrirBtn">
+            🎁 Abrir Presente
+        </button>
+
+    </div>
+
+</div>
+
+
+<div
+class="container"
+id="conteudo"
+style="display:none;">
+
+<div
+class="card"
+id="album">
+
+<h1>🎄 Nosso Natal ❤️</h1>
+
+<img
+id="foto"
+src="fotos/foto1.jpg">
+
+<div
+class="frase"
+id="frase">
+</div>
+
+<div
+class="progresso"
+id="progresso">
+</div>
+
+<div
+class="botoes">
+
+<button
+class="voltar"
+onclick="voltar()">
+
+⬅️ Voltar
+
+</button>
+
+<button
+class="proximo"
+onclick="proximo()">
+
+➡️ Próxima
+
+</button>
+
+</div>
+
+</div>
+
+<div
+class="card carta"
+id="carta">
+
+<h2>💌 Para Michelly</h2>
+
+<p id="textoCarta"></p>
+
+<a
+target="_blank"
+href="https://www.youtube.com/results?search_query=Bryan+Adams+Heaven">
+
+<button
+id="btnMusica"
+class="musica"
+style="display:none;">
+
+🎵 Ouvir Nossa Música
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+/* TELA INICIAL */
+
+document
+.getElementById("abrirBtn")
+.addEventListener("click",()=>{
+
+    const inicio =
+    document.getElementById("inicio");
+
+    inicio.style.opacity="0";
+
+    setTimeout(()=>{
+
+        inicio.style.display="none";
+
+        document
+        .getElementById("conteudo")
+        .style.display="block";
+
+    },800);
+
+});
+
+
+/* ÁLBUM */
+
+const momentos = [
+
+{
+foto:"fotos/foto1.jpg",
+frase:"Você chegou na minha vida e tudo ficou mais bonito. ❤️"
+},
+
+{
+foto:"fotos/foto2.jpg",
+frase:"Seu sorriso é um dos lugares onde mais gosto de estar."
+},
+
+{
+foto:"fotos/foto3.jpg",
+frase:"Você transformou momentos simples em memórias inesquecíveis."
+},
+
+{
+foto:"fotos/foto4.jpg",
+frase:"Meu lugar favorito sempre será ao seu lado."
+},
+
+{
+foto:"fotos/foto5.jpg",
+frase:"Neste Natal, você continua sendo o melhor presente que a vida me deu. 🎄❤️"
+}
+
+];
+
+let indice = 0;
+
+const foto =
+document.getElementById("foto");
+
+const frase =
+document.getElementById("frase");
+
+const progresso =
+document.getElementById("progresso");
+
+function atualizar(){
+
+    foto.classList.remove("fade");
+
+    setTimeout(()=>{
+
+        foto.src =
+        momentos[indice].foto;
+
+        frase.innerHTML =
+        momentos[indice].frase;
+
+        progresso.innerHTML =
+        `${indice+1} de ${momentos.length}`;
+
+        foto.classList.add("fade");
+
+    },100);
+
+}
+
+function proximo(){
+
+    if(indice < momentos.length-1){
+
+        indice++;
+
+        atualizar();
+
+    }
+
+    else{
+
+        document
+        .getElementById("album")
+        .style.display="none";
+
+        document
+        .getElementById("carta")
+        .style.display="block";
+
+        escreverCarta();
+
+    }
+}
+
+function voltar(){
+
+    if(indice>0){
+
+        indice--;
+
+        atualizar();
+
+    }
+}
+
+atualizar();
+
+/* CARTA */
+
+const carta = `
+
+Meu amor,
+
+Neste Natal eu quero te agradecer por cada sorriso,
+cada abraço e cada momento que compartilhamos.
+
+Você fez meus dias mais leves,
+mais felizes e mais especiais.
+
+Obrigado por cada lembrança,
+por cada conversa,
+por cada momento em que me fez sorrir.
+
+Entre todos os presentes que eu poderia receber,
+você continua sendo o mais especial.
+
+Que este Natal seja apenas mais um
+dos inúmeros que ainda vamos celebrar juntos.
+
+Você é meu abrigo,
+minha paz
+e meu maior presente.
+
+Eu te amo ❤️
+
+Feliz Natal, Michelly 🎄
+
+`;
+
+function escreverCarta(){
+
+    const texto =
+    document.getElementById("textoCarta");
+
+    texto.innerHTML="";
+
+    let pos=0;
+
+    const intervalo=setInterval(()=>{
+
+        texto.innerHTML += carta.charAt(pos);
+
+        pos++;
+
+        if(pos>=carta.length){
+
+            clearInterval(intervalo);
+
+            document
+            .getElementById("btnMusica")
+            .style.display="inline-block";
+
+        }
+
+    },40);
+}
+
+/* NEVE */
+
+for(let i=0;i<70;i++){
+
+    const neve =
+    document.createElement("div");
+
+    neve.classList.add("neve");
+
+    neve.innerHTML="❄";
+
+    neve.style.left=
+    Math.random()*100+"vw";
+
+    neve.style.fontSize=
+    (Math.random()*20+10)+"px";
+
+    neve.style.animationDuration=
+    (Math.random()*10+5)+"s";
+
+    document.body.appendChild(neve);
+}
+
+/* CORAÇÕES */
+
+for(let i=0;i<30;i++){
+
+    const coracao =
+    document.createElement("div");
+
+    coracao.classList.add("coracao");
+
+    coracao.innerHTML="❤";
+
+    coracao.style.left=
+    Math.random()*100+"vw";
+
+    coracao.style.fontSize=
+    (Math.random()*20+10)+"px";
+
+    coracao.style.animationDuration=
+    (Math.random()*12+8)+"s";
+
+    document.body.appendChild(coracao);
+}
+
+</script>
+
+</body>
+</html>
