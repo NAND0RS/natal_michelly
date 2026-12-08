@@ -8,6 +8,14 @@
 
 <style>
 
+#contador{
+    margin-top:15px;
+    margin-bottom:20px;
+    color:#ffd700;
+    font-size:1.1rem;
+    font-weight:bold;
+}
+    
 *{
     margin:0;
     padding:0;
@@ -52,15 +60,10 @@ body{
 
     width:90%;
     max-width:600px;
-
     padding:40px;
-
     border-radius:25px;
-
     background:rgba(255,255,255,.12);
-
     text-align:center;
-
     box-shadow:0 0 40px rgba(0,0,0,.4);
 }
 
@@ -93,15 +96,10 @@ body{
 .card{
 
     background:rgba(255,255,255,.12);
-
     backdrop-filter:blur(12px);
-
     border-radius:25px;
-
     padding:25px;
-
     text-align:center;
-
     box-shadow:0 0 30px rgba(0,0,0,.25);
 }
 
@@ -120,46 +118,33 @@ img{
 .frase{
 
     min-height:90px;
-
     margin-top:20px;
-
     font-size:1.15rem;
-
     line-height:1.7;
 }
 
 .progresso{
 
     margin-top:15px;
-
     color:#ffd700;
-
     font-weight:bold;
 }
 
 .botoes{
 
     display:flex;
-
     justify-content:center;
-
     gap:15px;
-
     margin-top:20px;
 }
 
 button{
 
     border:none;
-
     cursor:pointer;
-
     border-radius:50px;
-
     padding:12px 22px;
-
     font-size:1rem;
-
     transition:.3s;
 }
 
@@ -184,18 +169,14 @@ button:hover{
 .carta p{
 
     text-align:left;
-
     white-space:pre-line;
-
     line-height:1.8;
-
     margin-bottom:25px;
 }
 
 .musica{
 
     background:#ff477e;
-
     color:white;
 }
 
@@ -267,6 +248,10 @@ button:hover{
 </head>
 <body>
 
+<audio id="musica" loop>
+    <source src="musicas/heaven.mp3" type="audio/mpeg">
+</audio>
+    
 <div id="inicio">
 
     <div class="inicio-card">
@@ -300,7 +285,9 @@ style="display:none;">
 class="card"
 id="album">
 
-<h1>🎄 Nosso Natal ❤️</h1>
+<h1>🎄 Feliz Natal meu Amor ❤️</h1>
+
+<div id="contador"></div>
 
 <img
 id="foto"
@@ -374,6 +361,10 @@ document
 .getElementById("abrirBtn")
 .addEventListener("click",()=>{
 
+    document
+    .getElementById("musica")
+    .play();
+    
     const inicio =
     document.getElementById("inicio");
 
