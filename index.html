@@ -8,6 +8,25 @@
 
 <style>
 
+/* CONTADOR DE DIAS */
+const dataNamoro =
+new Date(2026, 5, 12);
+
+const hoje =
+new Date();
+
+const diasJuntos =
+Math.floor(
+(hoje - dataNamoro)
+/
+(1000 * 60 * 60 * 24)
+);
+
+document
+.getElementById("contador")
+.innerHTML =
+`❤️ Juntos há ${diasJuntos} dias ❤️`;
+    
 #contador{
     margin-top:15px;
     margin-bottom:20px;
@@ -111,7 +130,6 @@ img{
     width:100%;
     max-height:450px;
     object-fit:cover;
-
     border-radius:20px;
 }
 
@@ -202,11 +220,8 @@ button:hover{
 .neve{
 
     position:fixed;
-
     top:-20px;
-
     pointer-events:none;
-
     animation:neve linear infinite;
 }
 
@@ -220,15 +235,10 @@ button:hover{
 .coracao{
 
     position:fixed;
-
     bottom:-20px;
-
     pointer-events:none;
-
     color:#ff8fab;
-
     opacity:.6;
-
     animation:subir linear infinite;
 }
 
@@ -258,6 +268,8 @@ button:hover{
 
         <h1>🎄 Feliz Natal Michelly ❤️</h1>
 
+        <div id="contador"></div>
+        
         <p>
             Preparei algo muito especial para você.
             <br><br>
@@ -286,8 +298,6 @@ class="card"
 id="album">
 
 <h1>🎄 Feliz Natal meu Amor ❤️</h1>
-
-<div id="contador"></div>
 
 <img
 id="foto"
@@ -601,20 +611,14 @@ for(let i=0;i<70;i++){
 
     const neve =
     document.createElement("div");
-
     neve.classList.add("neve");
-
     neve.innerHTML="❄";
-
     neve.style.left=
     Math.random()*100+"vw";
-
     neve.style.fontSize=
     (Math.random()*20+10)+"px";
-
     neve.style.animationDuration=
     (Math.random()*10+5)+"s";
-
     document.body.appendChild(neve);
 }
 
@@ -624,20 +628,14 @@ for(let i=0;i<30;i++){
 
     const coracao =
     document.createElement("div");
-
     coracao.classList.add("coracao");
-
     coracao.innerHTML="❤";
-
     coracao.style.left=
     Math.random()*100+"vw";
-
     coracao.style.fontSize=
     (Math.random()*20+10)+"px";
-
     coracao.style.animationDuration=
     (Math.random()*12+8)+"s";
-
     document.body.appendChild(coracao);
 }
 
