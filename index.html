@@ -331,6 +331,132 @@ button:hover{
     }
 }
 
+
+/* Ajustes para celulares */
+@media (max-width: 600px){
+    html{ min-height:100%; }
+
+    body{
+        min-height:100vh;
+        min-height:100dvh;
+        height:auto;
+        overflow-x:hidden;
+        overflow-y:auto;
+        align-items:flex-start;
+        padding:58px 0 24px;
+    }
+
+    #controleMusica{
+        top:44px;
+        left:12px;
+        gap:10px;
+    }
+
+    #controleMusica button{
+        width:44px;
+        height:44px;
+        font-size:18px;
+    }
+
+    #luzesNatal{ height:38px; }
+    #luzesNatal::before{ top:14px; }
+
+    #inicio{
+        padding:16px;
+        overflow-y:auto;
+    }
+
+    .inicio-card{
+        width:100%;
+        max-width:520px;
+        padding:26px 20px;
+        margin:auto;
+        border-radius:22px;
+    }
+
+    .inicio-card h1{ font-size:clamp(1.55rem, 7vw, 2rem); }
+    .inicio-card p{ font-size:1rem; line-height:1.65; margin-bottom:22px; }
+
+    #abrirBtn{
+        min-height:48px;
+        padding:12px 22px;
+    }
+
+    .container{
+        width:calc(100% - 28px);
+        max-width:520px;
+        margin:auto;
+    }
+
+    .card{
+        padding:20px 16px;
+        border-radius:22px;
+    }
+
+    .card h1{ font-size:clamp(1.4rem, 6.5vw, 1.9rem); }
+
+    img{
+        width:100%;
+        height:clamp(220px, 40vh, 380px);
+        max-height:none;
+        object-fit:cover;
+    }
+
+    .frase{
+        min-height:0;
+        margin-top:16px;
+        font-size:1rem;
+        line-height:1.55;
+    }
+
+    .progresso{ margin-top:12px; }
+
+    .botoes{
+        gap:10px;
+        margin-top:16px;
+    }
+
+    .botoes button{
+        flex:1;
+        min-height:48px;
+        padding:12px 10px;
+        font-size:.95rem;
+    }
+
+    .carta p{
+        font-size:1rem;
+        line-height:1.7;
+        overflow-wrap:anywhere;
+    }
+
+    #surpresaFinal{
+        padding:18px;
+        overflow-y:auto;
+    }
+
+    .surpresa-conteudo{
+        width:100%;
+        max-width:520px;
+        padding:20px 8px;
+        margin:auto;
+    }
+
+    .surpresa-conteudo h2{ font-size:clamp(2rem, 10vw, 3rem); }
+    .surpresa-conteudo p{ font-size:1.1rem; line-height:1.65; }
+}
+
+@media (max-width: 360px){
+    .botoes button{ font-size:.88rem; }
+    .card{ padding:18px 13px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+    }
+}
 </style>
 </head>
 <body>
