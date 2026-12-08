@@ -414,6 +414,55 @@ frase:"Neste Natal, você continua sendo o melhor presente que a vida me deu. �
 
 ];
 
+function explosaoDeCoracoes(){
+
+    for(let i = 0; i < 120; i++){
+
+        const coracao = document.createElement("div");
+
+        coracao.innerHTML = "❤️";
+
+        coracao.style.position = "fixed";
+        coracao.style.left = "50%";
+        coracao.style.top = "50%";
+        coracao.style.zIndex = "9999";
+        coracao.style.pointerEvents = "none";
+
+        coracao.style.fontSize =
+        (Math.random() * 25 + 15) + "px";
+
+        document.body.appendChild(coracao);
+
+        const x =
+        (Math.random() - 0.5) * 1600;
+
+        const y =
+        (Math.random() - 0.5) * 1200;
+
+        coracao.animate(
+        [
+            {
+                transform: "translate(0,0) scale(1)",
+                opacity: 1
+            },
+            {
+                transform:
+                `translate(${x}px, ${y}px) scale(0)`,
+
+                opacity: 0
+            }
+        ],
+        {
+            duration: 3500,
+            easing: "ease-out"
+        });
+
+        setTimeout(() => {
+            coracao.remove();
+        }, 3500);
+    }
+}
+    
 let indice = 0;
 
 const foto =
@@ -466,6 +515,8 @@ function proximo(){
         .getElementById("carta")
         .style.display="block";
 
+        explosaoDeCoracoes();
+        
         escreverCarta();
 
     }
