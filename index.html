@@ -7,25 +7,6 @@
 <title>Feliz Natal Michelly ❤️</title>
 
 <style>
-
-/* CONTADOR DE DIAS */
-const dataNamoro =
-new Date(2026, 5, 12);
-
-const hoje =
-new Date();
-
-const diasJuntos =
-Math.floor(
-(hoje - dataNamoro)
-/
-(1000 * 60 * 60 * 24)
-);
-
-document
-.getElementById("contador")
-.innerHTML =
-`❤️ Juntos há ${diasJuntos} dias ❤️`;
     
 #contador{
     margin-top:15px;
@@ -287,7 +268,6 @@ button:hover{
 
 </div>
 
-
 <div
 class="container"
 id="conteudo"
@@ -365,6 +345,23 @@ style="display:none;">
 
 <script>
 
+window.onload = function(){
+
+    const dataNamoro = new Date(2026, 5, 12);
+
+    const hoje = new Date();
+
+    const diasJuntos = Math.floor(
+        (hoje - dataNamoro)
+        /
+        (1000 * 60 * 60 * 24)
+    );
+
+    document.getElementById("contador").innerHTML =
+    `❤️ Juntos há ${diasJuntos} dias ❤️`;
+
+};
+    
 /* TELA INICIAL */
 
 document
