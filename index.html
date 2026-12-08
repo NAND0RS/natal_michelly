@@ -8,6 +8,45 @@
 
 <style>
 
+#luzesNatal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:40px;
+    z-index:2000;
+    pointer-events:none;
+}
+
+#luzesNatal::before{
+    content:"";
+    position:absolute;
+    top:16px;
+    left:0;
+    width:100%;
+    height:4px;
+    background:#111;
+    border-radius:10px;
+    box-shadow:0 0 3px rgba(0,0,0,.6);
+}
+    
+.luz{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    position:absolute;
+    animation:piscando 1.5s infinite;
+}
+
+@keyframes piscando{
+    0%,100%{
+        opacity:1;
+    }
+    50%{
+        opacity:.25;
+    }
+}
+    
     #surpresaFinal{
     position:fixed;
     inset:0;
@@ -268,7 +307,9 @@ button:hover{
 </style>
 </head>
 <body>
-
+    
+<div id="luzesNatal"></div>
+    
 <audio id="musica" loop>
     <source src="musicas/Heaven.mp3" type="audio/mpeg">
 </audio>
@@ -696,6 +737,37 @@ for(let i=0;i<30;i++){
     document.body.appendChild(coracao);
 }
 
+const coresNatal =
+["red","green","gold","blue"];
+
+for(let i = 0; i < 35; i++){
+
+    const luz =
+    document.createElement("div");
+
+    luz.classList.add("luz");
+
+    luz.style.left =
+    (i * 2.9) + "%";
+
+    luz.style.top =
+    (8 + Math.random()*10) + "px";
+
+    luz.style.background =
+    coresNatal[i % 4];
+
+    luz.style.boxShadow =
+    `0 0 25px ${coresNatal[i % 4]},
+      0 0 45px ${coresNatal[i % 4]}`;
+
+    luz.style.animationDelay =
+    (Math.random() * 2) + "s";
+
+    document
+    .getElementById("luzesNatal")
+    .appendChild(luz);
+}
+    
 </script>
 
 </body>
