@@ -299,14 +299,15 @@ button:hover{
     position:fixed;
     top:-20px;
     pointer-events:none;
-    animation:neve linear infinite;
+    animation:neve linear forwards;
 }
 
 @keyframes neve{
-
-    to{
-        transform:translateY(110vh);
-    }
+    0%{ transform:translate(0,0); }
+    25%{ transform:translate(18px,27vh); }
+    50%{ transform:translate(-14px,55vh); }
+    75%{ transform:translate(16px,82vh); }
+    100%{ transform:translate(-5px,110vh); }
 }
 
 .coracao{
@@ -316,22 +317,36 @@ button:hover{
     pointer-events:none;
     color:#ff8fab;
     opacity:.6;
-    animation:subir linear infinite;
+    animation:subir linear forwards;
 }
 
 @keyframes subir{
-
-    from{
-        transform:translateY(0);
-    }
-
-    to{
-        transform:translateY(-120vh);
-        opacity:0;
-    }
+    0%{ transform:translate(0,0); opacity:.6; }
+    25%{ transform:translate(16px,-30vh); }
+    50%{ transform:translate(-14px,-60vh); }
+    75%{ transform:translate(18px,-90vh); }
+    100%{ transform:translate(-4px,-120vh); opacity:0; }
 }
 
 
+
+.rastro-emoji{
+    position:fixed;
+    z-index:5;
+    pointer-events:none;
+    line-height:1;
+    opacity:.6;
+    text-align:center;
+    transform:translateX(-50%);
+}
+
+@keyframes rastroNeve{
+    to{ transform:translate(-50%, 22px) scale(.35); opacity:0; }
+}
+
+@keyframes rastroCoracao{
+    to{ transform:translate(-50%, -22px) scale(.35); opacity:0; }
+}
 /* Ajustes para celulares */
 @media (max-width: 600px){
     html{ min-height:100%; }
@@ -906,40 +921,86 @@ function escreverCarta(){
     },40);
 }
     
+function iniciarRastro(elemento, emoji, animacao){
+    const temporizador = setInterval(() => {
+        if(!elemento.isConnected){
+            clearInterval(temporizador);
+            return;
+        }
+
+        const posicao = elemento.getBoundingClientRect();
+        const rastro = document.createElement("span");
+        rastro.className = "rastro-emoji";
+        rastro.textContent = emoji;
+        rastro.style.left = (posicao.left + posicao.width/2) + "px";
+        rastro.style.top = (animacao === "rastroNeve" ? posicao.top : posicao.bottom) + "px";
+        rastro.style.fontSize = (parseFloat(getComputedStyle(elemento).fontSize)*.55) + "px";
+        rastro.style.animation = animacao + " 1.8s ease-out forwards";
+        document.body.appendChild(rastro);
+        rastro.addEventListener("animationend", () => rastro.remove(), { once:true });
+    }, 350);
+
+    elemento.addEventListener("animationend", () => clearInterval(temporizador), { once:true });
+}
 /* NEVE */
 
-for(let i=0;i<70;i++){
+const limiteNeve = 30;
 
-    const neve =
-    document.createElement("div");
+function criarFlocoDeNeve(){
+
+    if(document.querySelectorAll(".neve").length >= limiteNeve){
+        return;
+    }
+
+    const neve = document.createElement("div");
     neve.classList.add("neve");
-    neve.innerHTML="❄";
-    neve.style.left=
-    Math.random()*100+"vw";
-    neve.style.fontSize=
-    (Math.random()*20+10)+"px";
-    neve.style.animationDuration=
-    (Math.random()*10+5)+"s";
+    neve.innerHTML = "❄";
+    neve.style.left = Math.random()*100 + "vw";
+    neve.style.fontSize = (Math.random()*20+10) + "px";
+    neve.style.animationDuration = (Math.random()*14+12) + "s";
+    iniciarRastro(neve, "❄", "rastroNeve");
+
+    neve.addEventListener("animationend", () => {
+        neve.remove();
+        criarFlocoDeNeve();
+    }, { once:true });
+
     document.body.appendChild(neve);
 }
 
+// Começa com um floco e aumenta aos poucos até o limite de 30.
+criarFlocoDeNeve();
+setInterval(criarFlocoDeNeve, 500);
+
 /* CORAÇÕES */
 
-for(let i=0;i<30;i++){
+const limiteCoracoes = 30;
 
-    const coracao =
-    document.createElement("div");
+function criarCoracao(){
+
+    if(document.querySelectorAll(".coracao").length >= limiteCoracoes){
+        return;
+    }
+
+    const coracao = document.createElement("div");
     coracao.classList.add("coracao");
-    coracao.innerHTML="❤";
-    coracao.style.left=
-    Math.random()*100+"vw";
-    coracao.style.fontSize=
-    (Math.random()*20+10)+"px";
-    coracao.style.animationDuration=
-    (Math.random()*12+8)+"s";
+    coracao.innerHTML = "❤";
+    coracao.style.left = Math.random()*100 + "vw";
+    coracao.style.fontSize = (Math.random()*20+10) + "px";
+    coracao.style.animationDuration = (Math.random()*12+8) + "s";
+
+    iniciarRastro(coracao, "❤", "rastroCoracao");
+    coracao.addEventListener("animationend", () => {
+        coracao.remove();
+        criarCoracao();
+    }, { once:true });
+
     document.body.appendChild(coracao);
 }
 
+// Começa com um coração e aumenta aos poucos até o limite de 30.
+criarCoracao();
+setInterval(criarCoracao, 500);
 const coresNatal =
 ["red","green","gold","blue"];
 
