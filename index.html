@@ -11,7 +11,8 @@
 #controleMusica{
     position:fixed;
     top:70px;
-    left:15px;
+    right:15px;
+    left:auto;
     z-index:99999;
     display:flex;
     gap:8px;
@@ -529,7 +530,8 @@ button:hover{
 
     #controleMusica{
         top:44px;
-        left:12px;
+        right:12px;
+        left:auto;
         gap:10px;
     }
 
@@ -662,7 +664,7 @@ button:hover{
 </div>
 
     
-<audio id="musica" loop>
+<audio id="musica" loop autoplay>
     <source src="musicas/Heaven.mp3" type="audio/mpeg">
 </audio>
     
@@ -764,11 +766,11 @@ onclick="proximo()">
         <div class="retratos-grade">
             <figure class="polaroid">
                 <img id="retratoA" src="" alt="Retrato nosso">
-                <figcaption>Um momento especial ❤️</figcaption>
+                <figcaption id="legendaRetratoA"></figcaption>
             </figure>
             <figure class="polaroid">
                 <img id="retratoB" src="" alt="Mais uma lembrança nossa">
-                <figcaption>Para guardar no coração ❤️</figcaption>
+                <figcaption id="legendaRetratoB"></figcaption>
             </figure>
         </div>
     </div>
@@ -804,12 +806,23 @@ onclick="proximo()">
 <script>
 
     function mostrarRetratos(lado){
-    const fotos = lado === "esquerda"
-        ? ["fotos/retrato1.jpg", "fotos/retrato2.jpg"]
-        : ["fotos/retrato3.jpg", "fotos/retrato4.jpg"];
+    // Edite cada legenda abaixo para personalizar as quatro Polaroids.
+    const retratos = [
+        { arquivo:"fotos/retrato1.jpg", legenda:"Uma lembrança que guardo com carinho ❤️" },
+        { arquivo:"fotos/retrato2.jpg", legenda:"Um momento nosso inesquecível ✨" },
+        { arquivo:"fotos/retrato3.jpg", legenda:"Meu sorriso favorito ❤️" },
+        { arquivo:"fotos/retrato4.jpg", legenda:"Mais uma memória para guardar 🎄" }
+    ];
 
-    document.getElementById("retratoA").src = fotos[0];
-    document.getElementById("retratoB").src = fotos[1];
+    const inicio = lado === "esquerda" ? 0 : 2;
+    const fotoA = retratos[inicio];
+    const fotoB = retratos[inicio + 1];
+
+    document.getElementById("retratoA").src = fotoA.arquivo;
+    document.getElementById("retratoB").src = fotoB.arquivo;
+    document.getElementById("legendaRetratoA").textContent = fotoA.legenda;
+    document.getElementById("legendaRetratoB").textContent = fotoB.legenda;
+
     const modal = document.getElementById("modalRetratos");
     modal.style.display = "flex";
     modal.classList.remove("entrando", "esquerda", "direita");
@@ -887,6 +900,16 @@ document
 
 });
 
+
+// Tenta iniciar a música assim que a página termina de carregar.
+window.addEventListener("load", () => {
+    const musica = document.getElementById("musica");
+    const botao = document.getElementById("btnPlayPause");
+    musica.play().catch(() => {
+        // Alguns navegadores bloqueiam autoplay com áudio; o botão continua disponível.
+        botao.innerHTML = "▶️";
+    });
+});
 function alternarMusica(){
 
     const musica =
