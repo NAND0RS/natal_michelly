@@ -348,7 +348,26 @@ button:hover{
     to{ transform:translate(-50%, -22px) scale(.35); opacity:0; }
 }
 
-/* Fotos estilo Polaroid ao lado da carta */
+
+.carta-layout .carta{ position:relative; }
+
+.carta-layout .carta h2{ padding:0 36px; }
+
+.voltar-album{
+    position:absolute;
+    top:12px;
+    left:12px;
+    width:40px;
+    height:40px;
+    min-height:40px;
+    padding:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.95);
+    color:#333;
+    font-size:1.2rem;
+    box-shadow:0 2px 8px rgba(0,0,0,.22);
+}
+/* Ações e fotos estilo Polaroid na carta */
 .carta-layout{
     display:none;
     align-items:center;
@@ -362,24 +381,60 @@ button:hover{
     display:block;
     flex:1;
     min-width:0;
+    position:relative;
+}
+
+.carta-acoes{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    margin-top:18px;
+}
+
+#btnSurpresa{
+    width:100%;
+    max-width:320px;
+    min-height:48px;
 }
 
 .acesso-fotos{
-    flex:0 0 46px;
     display:flex;
-    justify-content:center;
+    width:100%;
+    max-width:320px;
+    gap:10px;
 }
 
 .acesso-fotos button{
-    width:46px;
-    min-height:52px;
-    padding:6px;
-    border-radius:16px;
+    flex:1;
+    min-width:0;
+    position:relative;
+    min-height:44px;
+    padding:8px;
+    border-radius:14px;
     background:#ffd700;
     box-shadow:0 4px 12px rgba(0,0,0,.25);
-    font-size:1.15rem;
+    font-size:1.25rem;
 }
 
+
+@keyframes polaroidDaEsquerda{
+    from{ transform:translateX(-110vw) rotate(var(--inclinacao)); opacity:0; }
+    to{ transform:translateX(0) rotate(var(--inclinacao)); opacity:1; }
+}
+
+@keyframes polaroidDaDireita{
+    from{ transform:translateX(110vw) rotate(var(--inclinacao)); opacity:0; }
+    to{ transform:translateX(0) rotate(var(--inclinacao)); opacity:1; }
+}
+
+#modalRetratos.entrando.esquerda .polaroid{
+    animation:polaroidDaEsquerda .8s cubic-bezier(.2,.75,.25,1) both;
+}
+
+#modalRetratos.entrando.direita .polaroid{
+    animation:polaroidDaDireita .8s cubic-bezier(.2,.75,.25,1) both;
+}
 #modalRetratos{
     position:fixed;
     inset:0;
@@ -394,7 +449,7 @@ button:hover{
 .retratos-conteudo{
     width:min(560px,100%);
     max-height:90dvh;
-    overflow-y:auto;
+    overflow:visible;
     padding:20px;
     border-radius:22px;
     background:rgba(30,20,20,.96);
@@ -428,8 +483,8 @@ button:hover{
     box-shadow:0 8px 20px rgba(0,0,0,.35);
 }
 
-.polaroid:nth-child(odd){ transform:rotate(-3deg); }
-.polaroid:nth-child(even){ transform:rotate(3deg); }
+.polaroid:nth-child(odd){ --inclinacao:-3deg; transform:rotate(var(--inclinacao)); }
+.polaroid:nth-child(even){ --inclinacao:3deg; transform:rotate(var(--inclinacao)); }
 
 .polaroid img{
     display:block;
@@ -447,8 +502,10 @@ button:hover{
 
 @media (max-width:600px){
     .carta-layout{ gap:6px; align-items:stretch; }
-    .acesso-fotos{ flex-basis:38px; align-items:center; }
-    .acesso-fotos button{ width:38px; min-height:48px; padding:4px; font-size:1rem; }
+    .carta-acoes{ gap:9px; margin-top:16px; }
+    #btnSurpresa{ min-height:46px; }
+    .acesso-fotos{ gap:8px; }
+    .acesso-fotos button{ min-height:42px; font-size:1.1rem; }
     .carta-layout .carta{ padding:20px 12px; }
     .retratos-conteudo{ padding:16px 12px; }
     .retratos-grade{ gap:10px; }
@@ -683,27 +740,21 @@ onclick="proximo()">
 </div>
 
 <div class="carta-layout" id="cartaLayout">
-
-    <div class="acesso-fotos">
-        <button type="button" aria-label="Ver os dois primeiros retratos" onclick="mostrarRetratos('esquerda')">📷</button>
-    </div>
-
     <div class="card carta" id="carta">
+        <button class="voltar-album" type="button" aria-label="Voltar ao álbum de fotos" onclick="voltarAoAlbum()">←</button>
         <h2>💌 Para Michelly</h2>
         <p id="textoCarta"></p>
-        <button id="btnSurpresa" style="display:none;" onclick="mostrarSurpresa()">
-            ❤️ Uma Última Surpresa ❤️
-        </button>
+        <div class="carta-acoes">
+            <button id="btnSurpresa" style="display:none;" onclick="mostrarSurpresa()">
+                ❤️ Uma Última Surpresa ❤️
+            </button>
+            <div class="acesso-fotos" id="botoesRetratos" style="display:none;">
+                <button type="button" aria-label="Ver os dois primeiros retratos" onclick="mostrarRetratos('esquerda')">←</button>
+                <button type="button" aria-label="Ver os dois últimos retratos" onclick="mostrarRetratos('direita')">→</button>
+            </div>
+        </div>
     </div>
-
-    <div class="acesso-fotos">
-        <button type="button" aria-label="Ver os dois últimos retratos" onclick="mostrarRetratos('direita')">📷</button>
-    </div>
-
 </div>
-
-</div>
-    
 <div id="modalRetratos" role="dialog" aria-modal="true" aria-labelledby="tituloRetratos" onclick="if(event.target===this) fecharRetratos()">
     <div class="retratos-conteudo">
         <div class="retratos-cabecalho">
@@ -759,11 +810,22 @@ onclick="proximo()">
 
     document.getElementById("retratoA").src = fotos[0];
     document.getElementById("retratoB").src = fotos[1];
-    document.getElementById("modalRetratos").style.display = "flex";
+    const modal = document.getElementById("modalRetratos");
+    modal.style.display = "flex";
+    modal.classList.remove("entrando", "esquerda", "direita");
+    void modal.offsetWidth;
+    modal.classList.add(lado, "entrando");
+}
+
+function voltarAoAlbum(){
+    document.getElementById("cartaLayout").classList.remove("visivel");
+    document.getElementById("album").style.display = "block";
 }
 
 function fecharRetratos(){
-    document.getElementById("modalRetratos").style.display = "none";
+    const modal = document.getElementById("modalRetratos");
+    modal.style.display = "none";
+    modal.classList.remove("entrando", "esquerda", "direita");
 }
 
 document.addEventListener("keydown", (evento) => {
@@ -1059,6 +1121,8 @@ function escreverCarta(){
             document
             .getElementById("btnSurpresa")
             .style.display="inline-block";
+
+            document.getElementById("botoesRetratos").style.display="flex";
 
         }
 
