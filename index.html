@@ -7,7 +7,6 @@
 <title>Feliz Natal Michelly ❤️</title>
 
 <style>
-
 #controleMusica{
     position:fixed;
     top:70px;
@@ -21,21 +20,20 @@
 #controleMusica button{
     width:38px;
     height:38px;
-    border:none;
+    border:0;
     border-radius:50%;
     background:rgba(255,255,255,.9);
     color:#333;
     font-size:16px;
     font-weight:bold;
     cursor:pointer;
-    box-shadow:
-    0 0 10px rgba(0,0,0,.25);
+    box-shadow:0 0 10px rgba(0,0,0,.25);
     padding:0;
     display:flex;
     align-items:center;
     justify-content:center;
 }
-    
+
 #luzesNatal{
     position:fixed;
     top:0;
@@ -57,7 +55,7 @@
     border-radius:10px;
     box-shadow:0 0 3px rgba(0,0,0,.6);
 }
-    
+
 .luz{
     width:14px;
     height:14px;
@@ -66,95 +64,80 @@
     animation:piscando 1.5s infinite;
 }
 
-@keyframes piscando{
-    0%,100%{
-        opacity:1;
-    }
-    50%{
-        opacity:.25;
-    }
-}
-    
-    #surpresaFinal{
+@keyframes piscando{0%,100%{opacity:1}50%{opacity:.25}}
+
+#surpresaFinal{
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.95);
-    display:none;
-    justify-content:center;
-    align-items:center;
     z-index:99999;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    overflow:hidden;
+    background:rgba(0,0,0,.95);
     text-align:center;
 }
 
 .surpresa-conteudo{
+    position:relative;
+    z-index:3;
+    width:100%;
     max-width:700px;
+    max-height:90vh;
+    overflow-y:auto;
     padding:30px;
+    border-radius:24px;
+    background:rgba(0,0,0,.48);
+    backdrop-filter:blur(2px);
     color:white;
+    text-shadow:0 2px 8px rgba(0,0,0,.9);
     animation:fade 2s;
 }
 
 .surpresa-conteudo h2{
-    font-size:3rem;
     margin-bottom:20px;
     color:#ffd700;
+    font-size:3rem;
 }
 
-.surpresa-conteudo p{
-    font-size:1.4rem;
-    line-height:1.8;
-}
+.surpresa-conteudo p{font-size:1.4rem;line-height:1.8}
 
-    
 #contador{
-    margin-top:15px;
-    margin-bottom:20px;
+    margin:15px 0 20px;
     color:#ffd700;
     font-size:1.1rem;
     font-weight:bold;
 }
-    
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
     min-height:100vh;
+    min-height:100dvh;
     overflow:hidden;
-    font-family:'Segoe UI',sans-serif;
-    background:
-    linear-gradient(
-        180deg,
-        #5e0000,
-        #a20000,
-        #0f5132
-    );
     display:flex;
-    justify-content:center;
     align-items:center;
+    justify-content:center;
     color:white;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(180deg,#5e0000,#a20000,#0f5132);
 }
-
-/* TELA INICIAL */
 
 #inicio{
     position:fixed;
     inset:0;
     z-index:1000;
-
     display:flex;
-    justify-content:center;
     align-items:center;
-
+    justify-content:center;
+    padding:20px;
     background:rgba(0,0,0,.45);
     backdrop-filter:blur(10px);
-
     transition:.8s;
 }
 
 .inicio-card{
-
     width:90%;
     max-width:600px;
     padding:40px;
@@ -164,195 +147,79 @@ body{
     box-shadow:0 0 40px rgba(0,0,0,.4);
 }
 
-.inicio-card h1{
-    margin-bottom:20px;
-}
-
-.inicio-card p{
-    line-height:1.8;
-    margin-bottom:30px;
-}
+.inicio-card h1{margin-bottom:20px}
+.inicio-card p{margin-bottom:30px;line-height:1.8}
 
 #abrirBtn{
-    background:#ffd700;
-    border:none;
+    border:0;
     border-radius:50px;
     padding:15px 30px;
+    background:#ffd700;
     font-size:1.05rem;
     cursor:pointer;
 }
 
-/* CONTEÚDO */
-
-.container{
-    width:90%;
-    max-width:700px;
-    z-index:10;
-}
+.container{width:90%;max-width:700px;z-index:10}
 
 .card{
-
+    padding:25px;
+    border-radius:25px;
     background:rgba(255,255,255,.12);
     backdrop-filter:blur(12px);
-    border-radius:25px;
-    padding:25px;
     text-align:center;
     box-shadow:0 0 30px rgba(0,0,0,.25);
 }
 
-h1{
-    margin-bottom:15px;
-}
+h1{margin-bottom:15px}
 
-img{
+img{width:100%;max-height:450px;object-fit:cover;border-radius:20px}
+
+.polaroid-album{
     width:100%;
-    max-height:450px;
+    margin:16px auto 0;
+    padding:10px 10px 32px;
+    background:#fffdf5;
+    box-shadow:0 8px 22px rgba(0,0,0,.32);
+    transition:transform .35s ease;
+}
+
+.polaroid-album img{
+    display:block;
+    width:100%;
+    height:clamp(220px,40vh,380px);
+    max-height:none;
     object-fit:cover;
-    border-radius:20px;
+    border-radius:2px;
 }
 
-.frase{
-
-    min-height:90px;
-    margin-top:20px;
-    font-size:1.15rem;
-    line-height:1.7;
-}
-
-.progresso{
-
-    margin-top:15px;
-    color:#ffd700;
-    font-weight:bold;
-}
-
-.botoes{
-
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    margin-top:20px;
-}
+.frase{min-height:90px;margin-top:20px;font-size:1.15rem;line-height:1.7}
+.progresso{margin-top:15px;margin-bottom:20px;color:#ffd700;font-weight:bold}
+.botoes{display:flex;justify-content:center;gap:15px;margin-top:20px}
 
 button{
-
-    border:none;
-    cursor:pointer;
+    border:0;
     border-radius:50px;
     padding:12px 22px;
     font-size:1rem;
-    transition:.3s;
+    cursor:pointer;
+    transition:transform .3s;
 }
+button:hover{transform:scale(1.05)}
+.voltar{background:white}
+.proximo{background:#ffd700}
 
-button:hover{
-    transform:scale(1.05);
-}
+.carta{display:none}
+.carta p{text-align:left;white-space:pre-line;line-height:1.8;margin-bottom:25px}
 
-.voltar{
-    background:white;
-}
-
-.proximo{
-    background:#ffd700;
-}
-
-/* CARTA */
-
-.carta{
+.carta-layout{
     display:none;
+    align-items:center;
+    gap:10px;
+    width:100%;
 }
-
-.carta p{
-
-    text-align:left;
-    white-space:pre-line;
-    line-height:1.8;
-    margin-bottom:25px;
-}
-
-.musica{
-
-    background:#ff477e;
-    color:white;
-}
-
-/* EFEITOS */
-
-.fade{
-    animation:fade .8s;
-}
-
-@keyframes fade{
-
-    from{
-        opacity:0;
-        transform:scale(.95);
-    }
-
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
-}
-
-.neve{
-
-    position:fixed;
-    top:-20px;
-    pointer-events:none;
-    animation:neve linear forwards;
-}
-
-@keyframes neve{
-    0%{ transform:translate(0,0); }
-    25%{ transform:translate(18px,27vh); }
-    50%{ transform:translate(-14px,55vh); }
-    75%{ transform:translate(16px,82vh); }
-    100%{ transform:translate(-5px,110vh); }
-}
-
-.coracao{
-
-    position:fixed;
-    bottom:-20px;
-    pointer-events:none;
-    color:#ff8fab;
-    opacity:.6;
-    animation:subir linear forwards;
-}
-
-@keyframes subir{
-    0%{ transform:translate(0,0); opacity:.6; }
-    25%{ transform:translate(16px,-30vh); }
-    50%{ transform:translate(-14px,-60vh); }
-    75%{ transform:translate(18px,-90vh); }
-    100%{ transform:translate(-4px,-120vh); opacity:0; }
-}
-
-
-
-.rastro-emoji{
-    position:fixed;
-    z-index:5;
-    pointer-events:none;
-    line-height:1;
-    opacity:.6;
-    text-align:center;
-    transform:translateX(-50%);
-}
-
-@keyframes rastroNeve{
-    to{ transform:translate(-50%, 22px) scale(.35); opacity:0; }
-}
-
-@keyframes rastroCoracao{
-    to{ transform:translate(-50%, -22px) scale(.35); opacity:0; }
-}
-
-
-.carta-layout .carta{ position:relative; }
-
-.carta-layout .carta h2{ padding:0 36px; }
+.carta-layout.visivel{display:flex}
+.carta-layout .carta{position:relative;display:block;flex:1;min-width:0}
+.carta-layout .carta h2{padding:0 36px}
 
 .voltar-album{
     position:absolute;
@@ -368,48 +235,13 @@ button:hover{
     font-size:1.2rem;
     box-shadow:0 2px 8px rgba(0,0,0,.22);
 }
-/* Ações e fotos estilo Polaroid na carta */
-.carta-layout{
-    display:none;
-    align-items:center;
-    gap:10px;
-    width:100%;
-}
 
-.carta-layout.visivel{ display:flex; }
-
-.carta-layout .carta{
-    display:block;
-    flex:1;
-    min-width:0;
-    position:relative;
-}
-
-.carta-acoes{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:10px;
-    margin-top:18px;
-}
-
-#btnSurpresa{
-    width:100%;
-    max-width:320px;
-    min-height:48px;
-}
-
-.acesso-fotos{
-    display:flex;
-    width:100%;
-    max-width:320px;
-    gap:10px;
-}
-
+.carta-acoes{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
+#btnSurpresa{width:100%;max-width:320px;min-height:48px}
+.acesso-fotos{display:flex;width:100%;max-width:320px;gap:10px}
 .acesso-fotos button{
     flex:1;
     min-width:0;
-    position:relative;
     min-height:44px;
     padding:8px;
     border-radius:14px;
@@ -418,24 +250,40 @@ button:hover{
     font-size:1.25rem;
 }
 
+.musica{background:#ff477e;color:white}
+.fade{animation:fade .8s}
+@keyframes fade{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 
-@keyframes polaroidDaEsquerda{
-    from{ transform:translateX(-110vw) rotate(var(--inclinacao)); opacity:0; }
-    to{ transform:translateX(0) rotate(var(--inclinacao)); opacity:1; }
+.neve{position:fixed;top:-20px;pointer-events:none;animation:neve linear forwards}
+@keyframes neve{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(18px,27vh)}
+    50%{transform:translate(-14px,55vh)}
+    75%{transform:translate(16px,82vh)}
+    100%{transform:translate(-5px,110vh)}
 }
 
-@keyframes polaroidDaDireita{
-    from{ transform:translateX(110vw) rotate(var(--inclinacao)); opacity:0; }
-    to{ transform:translateX(0) rotate(var(--inclinacao)); opacity:1; }
+.coracao{position:fixed;bottom:-20px;pointer-events:none;color:#ff8fab;opacity:.6;animation:subir linear forwards}
+@keyframes subir{
+    0%{transform:translate(0,0);opacity:.6}
+    25%{transform:translate(16px,-30vh)}
+    50%{transform:translate(-14px,-60vh)}
+    75%{transform:translate(18px,-90vh)}
+    100%{transform:translate(-4px,-120vh);opacity:0}
 }
 
-#modalRetratos.entrando.esquerda .polaroid{
-    animation:polaroidDaEsquerda .8s cubic-bezier(.2,.75,.25,1) both;
+.rastro-emoji{
+    position:fixed;
+    z-index:5;
+    pointer-events:none;
+    line-height:1;
+    opacity:.6;
+    text-align:center;
+    transform:translateX(-50%);
 }
+@keyframes rastroNeve{to{transform:translate(-50%,22px) scale(.35);opacity:0}}
+@keyframes rastroCoracao{to{transform:translate(-50%,-22px) scale(.35);opacity:0}}
 
-#modalRetratos.entrando.direita .polaroid{
-    animation:polaroidDaDireita .8s cubic-bezier(.2,.75,.25,1) both;
-}
 #modalRetratos{
     position:fixed;
     inset:0;
@@ -446,7 +294,6 @@ button:hover{
     padding:18px;
     background:rgba(0,0,0,.86);
 }
-
 .retratos-conteudo{
     width:min(560px,100%);
     max-height:90dvh;
@@ -457,188 +304,109 @@ button:hover{
     text-align:center;
     box-shadow:0 12px 40px rgba(0,0,0,.45);
 }
+.retratos-cabecalho{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.retratos-cabecalho h2{color:#ffd700;font-size:1.35rem}
+.retratos-cabecalho button{padding:8px 13px;background:white}
+.retratos-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.polaroid{margin:0;padding:9px 9px 24px;background:#fffdf5;color:#333;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.polaroid:nth-child(odd){--inclinacao:-3deg;transform:rotate(var(--inclinacao))}
+.polaroid:nth-child(even){--inclinacao:3deg;transform:rotate(var(--inclinacao))}
+.polaroid img{display:block;width:100%;height:clamp(190px,38vh,330px);object-fit:cover;border-radius:2px}
+.polaroid figcaption{padding-top:10px;font-family:Georgia,serif;font-size:.9rem}
 
-.retratos-cabecalho{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    margin-bottom:18px;
+@keyframes polaroidDaEsquerda{
+    from{transform:translateX(-110vw) rotate(var(--inclinacao));opacity:0}
+    to{transform:translateX(0) rotate(var(--inclinacao));opacity:1}
 }
-
-.retratos-cabecalho h2{ color:#ffd700; font-size:1.35rem; }
-.retratos-cabecalho button{ padding:8px 13px; background:white; }
-
-.retratos-grade{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    align-items:start;
-    gap:14px;
+@keyframes polaroidDaDireita{
+    from{transform:translateX(110vw) rotate(var(--inclinacao));opacity:0}
+    to{transform:translateX(0) rotate(var(--inclinacao));opacity:1}
 }
+#modalRetratos.entrando.esquerda .polaroid{animation:polaroidDaEsquerda .8s cubic-bezier(.2,.75,.25,1) both}
+#modalRetratos.entrando.direita .polaroid{animation:polaroidDaDireita .8s cubic-bezier(.2,.75,.25,1) both}
 
-.polaroid{
+#chuvaPolaroids{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+#borboletasExplosao{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.borboleta-voando{position:absolute;z-index:2;font-size:clamp(25px,7vw,38px);line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));pointer-events:none}
+.rastro-borboleta{
+    position:absolute;
+    width:34px;
+    height:3px;
+    background:repeating-linear-gradient(to right,rgba(255,255,255,.95) 0 3px,transparent 3px 8px);
+    opacity:.9;
+    pointer-events:none;
+    animation:sumirPontilhado .8s ease-out forwards;
+}
+@keyframes sumirPontilhado{to{opacity:0}}
+
+.polaroid-chuva{
+    position:absolute;
+    top:-230px;
+    width:clamp(100px,16vw,150px);
     margin:0;
-    padding:9px 9px 24px;
+    padding:7px 7px 18px;
     background:#fffdf5;
-    color:#333;
-    box-shadow:0 8px 20px rgba(0,0,0,.35);
+    box-shadow:0 8px 22px rgba(0,0,0,.4);
+    opacity:.95;
+    animation:cairPolaroid var(--duracao,12s) linear forwards;
+    will-change:transform;
 }
-
-.polaroid:nth-child(odd){ --inclinacao:-3deg; transform:rotate(var(--inclinacao)); }
-.polaroid:nth-child(even){ --inclinacao:3deg; transform:rotate(var(--inclinacao)); }
-
-.polaroid img{
-    display:block;
-    width:100%;
-    height:clamp(190px, 38vh, 330px);
-    object-fit:cover;
-    border-radius:2px;
-}
-
-.polaroid figcaption{
-    padding-top:10px;
-    font-family:Georgia,serif;
-    font-size:.9rem;
+.polaroid-chuva img{display:block;width:100%;height:clamp(115px,17vw,160px);object-fit:cover;border-radius:2px}
+.polaroid-chuva figcaption{padding-top:7px;color:#555;text-align:center;font-size:.75rem}
+@keyframes cairPolaroid{
+    0%{transform:translate3d(0,-12vh,0) rotate(var(--rotacao));opacity:0}
+    10%{opacity:.95}
+    100%{transform:translate3d(var(--deriva),115vh,0) rotate(calc(var(--rotacao) + 35deg));opacity:.85}
 }
 
 @media (max-width:600px){
-    .carta-layout{ gap:6px; align-items:stretch; }
-    .carta-acoes{ gap:9px; margin-top:16px; }
-    #btnSurpresa{ min-height:46px; }
-    .acesso-fotos{ gap:8px; }
-    .acesso-fotos button{ min-height:42px; font-size:1.1rem; }
-    .carta-layout .carta{ padding:20px 12px; }
-    .retratos-conteudo{ padding:16px 12px; }
-    .retratos-grade{ gap:10px; }
-    .polaroid{ padding:7px 7px 18px; }
-    .polaroid img{ height:clamp(170px, 32vh, 260px); }
-    .polaroid figcaption{ font-size:.78rem; }
-}
-/* Ajustes para celulares */
-@media (max-width: 600px){
-    html{ min-height:100%; }
-
-    body{
-        min-height:100vh;
-        min-height:100dvh;
-        height:auto;
-        overflow-x:hidden;
-        overflow-y:auto;
-        align-items:flex-start;
-        padding:58px 0 24px;
-    }
-
-    #controleMusica{
-        top:44px;
-        right:12px;
-        left:auto;
-        gap:10px;
-    }
-
-    #controleMusica button{
-        width:44px;
-        height:44px;
-        font-size:18px;
-    }
-
-    #luzesNatal{ height:38px; }
-    #luzesNatal::before{ top:14px; }
-
-    #inicio{
-        padding:16px;
-        overflow-y:auto;
-    }
-
-    .inicio-card{
-        width:100%;
-        max-width:520px;
-        padding:26px 20px;
-        margin:auto;
-        border-radius:22px;
-    }
-
-    .inicio-card h1{ font-size:clamp(1.55rem, 7vw, 2rem); }
-    .inicio-card p{ font-size:1rem; line-height:1.65; margin-bottom:22px; }
-
-    #abrirBtn{
-        min-height:48px;
-        padding:12px 22px;
-    }
-
-    .container{
-        width:calc(100% - 28px);
-        max-width:520px;
-        margin:auto;
-    }
-
-    .card{
-        padding:20px 16px;
-        border-radius:22px;
-    }
-
-    .card h1{ font-size:clamp(1.4rem, 6.5vw, 1.9rem); }
-
-    img{
-        width:100%;
-        height:clamp(220px, 40vh, 380px);
-        max-height:none;
-        object-fit:cover;
-    }
-
-    .frase{
-        min-height:0;
-        margin-top:16px;
-        font-size:1rem;
-        line-height:1.55;
-    }
-
-    .progresso{ margin-top:12px; }
-
-    .botoes{
-        gap:10px;
-        margin-top:16px;
-    }
-
-    .botoes button{
-        flex:1;
-        min-height:48px;
-        padding:12px 10px;
-        font-size:.95rem;
-    }
-
-    .carta p{
-        font-size:1rem;
-        line-height:1.7;
-        overflow-wrap:anywhere;
-    }
-
-    #surpresaFinal{
-        padding:18px;
-        overflow-y:auto;
-    }
-
-    .surpresa-conteudo{
-        width:100%;
-        max-width:520px;
-        padding:20px 8px;
-        margin:auto;
-    }
-
-    .surpresa-conteudo h2{ font-size:clamp(2rem, 10vw, 3rem); }
-    .surpresa-conteudo p{ font-size:1.1rem; line-height:1.65; }
+    body{min-height:100vh;min-height:100dvh;height:auto;overflow-x:hidden;overflow-y:auto;align-items:flex-start;padding:58px 0 24px}
+    #controleMusica{top:44px;right:12px;left:auto;gap:10px}
+    #controleMusica button{width:44px;height:44px;font-size:18px}
+    #luzesNatal{height:38px}
+    #luzesNatal::before{top:14px}
+    #inicio{padding:16px;overflow-y:auto}
+    .inicio-card{width:100%;max-width:520px;padding:26px 20px;margin:auto;border-radius:22px}
+    .inicio-card h1{font-size:clamp(1.55rem,7vw,2rem)}
+    .inicio-card p{font-size:1rem;line-height:1.65;margin-bottom:22px}
+    #abrirBtn{min-height:48px;padding:12px 22px}
+    .container{width:calc(100% - 28px);max-width:520px;margin:auto}
+    .card{padding:20px 16px;border-radius:22px}
+    .card h1{font-size:clamp(1.4rem,6.5vw,1.9rem)}
+    .polaroid-album{margin-top:12px;padding:8px 8px 26px}
+    .frase{min-height:0;margin-top:16px;font-size:1rem;line-height:1.55}
+    .progresso{margin-top:12px}
+    .botoes{gap:10px;margin-top:16px}
+    .botoes button{flex:1;min-height:48px;padding:12px 10px;font-size:.95rem}
+    .carta-layout{gap:6px;align-items:stretch}
+    .carta-layout .carta{padding:20px 12px}
+    .carta-layout .carta p{font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
+    .carta-acoes{gap:9px;margin-top:16px}
+    #btnSurpresa{min-height:46px}
+    .acesso-fotos{gap:8px}
+    .acesso-fotos button{min-height:42px;font-size:1.1rem}
+    .voltar-album{top:10px;left:10px}
+    .retratos-conteudo{padding:16px 12px}
+    .retratos-grade{gap:10px}
+    .polaroid{padding:7px 7px 18px}
+    .polaroid img{height:clamp(170px,32vh,260px)}
+    .polaroid figcaption{font-size:.78rem}
+    #surpresaFinal{padding:18px;overflow-y:auto}
+    .surpresa-conteudo{width:100%;max-width:520px;max-height:90dvh;padding:18px 12px;background:rgba(0,0,0,.58)}
+    .surpresa-conteudo h2{font-size:clamp(2rem,10vw,3rem)}
+    .surpresa-conteudo p{font-size:1.1rem;line-height:1.65}
+    .polaroid-chuva{width:clamp(82px,28vw,118px);padding:5px 5px 14px}
+    .polaroid-chuva img{height:clamp(100px,34vw,140px)}
+    .polaroid-chuva figcaption{font-size:.65rem}
 }
 
-@media (max-width: 360px){
-    .botoes button{ font-size:.88rem; }
-    .card{ padding:18px 13px; }
+@media (max-width:360px){
+    .botoes button{font-size:.88rem}
+    .card{padding:18px 13px}
 }
 
-@media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        scroll-behavior:auto !important;
-    }
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -704,9 +472,9 @@ id="album">
 
 <h1>🎄 Feliz Natal meu Amor ❤️</h1>
 
-<img
-id="foto"
-src="fotos/foto1.jpg">
+<figure class="polaroid-album" id="molduraFoto">
+    <img id="foto" src="fotos/foto1.jpg" alt="Foto do álbum">
+</figure>
 
 <div
 class="frase"
@@ -776,6 +544,8 @@ onclick="proximo()">
     </div>
 </div>
 <div id="surpresaFinal">
+    <div id="chuvaPolaroids" aria-hidden="true"></div>
+    <div id="borboletasExplosao" aria-hidden="true"></div>
     <div class="surpresa-conteudo">
         <h1>🎄❤️🎁❤️🎄</h1>
         <h2>Michelly</h2>
@@ -853,18 +623,75 @@ document.addEventListener("keydown", (evento) => {
 });
 
 //Surpresa
-    function mostrarSurpresa(){
-    document
-    .getElementById("surpresaFinal")
-    .style.display="flex";
-    explosaoDeCoracoes();
+let intervaloChuvaPolaroids = null;
+let inicioChuvaPolaroids = null;
+let indiceChuvaPolaroid = 0;
+const duracaoExplosaoCoracoes = 3500;
+
+const fotosDaChuva = Array.from(
+    { length:17 },
+    (_, indice) => `fotos/chuva${indice + 1}.jpeg`
+);
+
+function soltarPolaroid(){
+    const camada = document.getElementById("chuvaPolaroids");
+    const limiteNaTela = 17;
+
+    if(camada.children.length >= limiteNaTela) return;
+
+    const polaroid = document.createElement("figure");
+    polaroid.className = "polaroid-chuva";
+
+    const imagem = document.createElement("img");
+    imagem.src = fotosDaChuva[indiceChuvaPolaroid];
+    imagem.alt = "";
+    indiceChuvaPolaroid = (indiceChuvaPolaroid + 1) % fotosDaChuva.length;
+
+    const legenda = document.createElement("figcaption");
+    legenda.textContent = "❤️";
+    polaroid.append(imagem, legenda);
+
+    const largura = 82 + Math.random()*68;
+    const maxLeft = Math.max(0, window.innerWidth - largura);
+    polaroid.style.width = largura + "px";
+    polaroid.style.left = Math.random()*maxLeft + "px";
+    polaroid.style.setProperty("--rotacao", (Math.random()*36 - 18) + "deg");
+    polaroid.style.setProperty("--deriva", (Math.random()*160 - 80) + "px");
+    polaroid.style.setProperty("--duracao", (8 + Math.random()*6) + "s");
+
+    polaroid.addEventListener("animationend", () => polaroid.remove(), { once:true });
+    camada.appendChild(polaroid);
 }
 
-    function fecharSurpresa(){
-    document
-    .getElementById("surpresaFinal")
-    .style.display = "none";
+function iniciarChuvaPolaroids(){
+    const camada = document.getElementById("chuvaPolaroids");
+    camada.innerHTML = "";
+    indiceChuvaPolaroid = 0;
+    soltarPolaroid();
+    intervaloChuvaPolaroids = setInterval(soltarPolaroid, 600);
+}
 
+function mostrarSurpresa(){
+    document.getElementById("surpresaFinal").style.display = "flex";
+    explosaoDeCoracoes();
+
+    if(inicioChuvaPolaroids !== null) clearTimeout(inicioChuvaPolaroids);
+    inicioChuvaPolaroids = setTimeout(iniciarChuvaPolaroids, 3000);
+}
+
+function fecharSurpresa(){
+    document.getElementById("surpresaFinal").style.display = "none";
+
+    if(inicioChuvaPolaroids !== null){
+        clearTimeout(inicioChuvaPolaroids);
+        inicioChuvaPolaroids = null;
+    }
+    if(intervaloChuvaPolaroids !== null){
+        clearInterval(intervaloChuvaPolaroids);
+        intervaloChuvaPolaroids = null;
+    }
+    document.getElementById("chuvaPolaroids").innerHTML = "";
+    document.getElementById("borboletasExplosao").innerHTML = "";
 }
     
     //Contador
@@ -978,57 +805,92 @@ frase:"Neste Natal, você continua sendo o melhor presente que a vida me deu. �
 
 ];
 
-function explosaoDeCoracoes(){
+function explodirBorboletas(){
+    const camada = document.getElementById("borboletasExplosao");
+    const limites = camada.getBoundingClientRect();
+    const quantidade = 8;
 
-    for(let i = 0; i < 120; i++){
+    for(let i=0; i<quantidade; i++){
+        const borboleta = document.createElement("span");
+        borboleta.className = "borboleta-voando";
+        borboleta.textContent = "🦋";
+        borboleta.style.left = (limites.width/2) + "px";
+        borboleta.style.top = (limites.height/2) + "px";
+        camada.appendChild(borboleta);
 
-        const coracao = document.createElement("div");
+        const direcao = i % 2 === 0 ? -1 : 1;
+        const distanciaX = direcao * (limites.width*.48 + Math.random()*80);
+        const altura = (Math.random()-.5) * limites.height*.5;
+        const duracao = 2600 + Math.random()*900;
+        const quad = Math.random()*70 + 35;
+        const keyframes = [
+            { transform:"translate(-50%,-50%) rotate(0deg) scale(.75)", opacity:1 },
+            { transform:`translate(calc(-50% + ${distanciaX*.22}px), calc(-50% + ${altura*.1-quad}px)) rotate(${direcao*12}deg) scale(1)`, opacity:1, offset:.25 },
+            { transform:`translate(calc(-50% + ${distanciaX*.48}px), calc(-50% + ${altura*.55+quad}px)) rotate(${direcao*-10}deg) scale(.95)`, opacity:1, offset:.55 },
+            { transform:`translate(calc(-50% + ${distanciaX*.76}px), calc(-50% + ${altura*.85-quad/2}px)) rotate(${direcao*16}deg) scale(.82)`, opacity:.9, offset:.8 },
+            { transform:`translate(calc(-50% + ${distanciaX}px), calc(-50% + ${altura}px)) rotate(${direcao*24}deg) scale(.65)`, opacity:0 }
+        ];
 
-        coracao.innerHTML = "❤️";
-
-        coracao.style.position = "fixed";
-        coracao.style.left = "50%";
-        coracao.style.top = "50%";
-        coracao.style.zIndex = "9999";
-        coracao.style.pointerEvents = "none";
-
-        coracao.style.fontSize =
-        (Math.random() * 25 + 15) + "px";
-
-        document.body.appendChild(coracao);
-
-        const x =
-        (Math.random() - 0.5) * 1600;
-
-        const y =
-        (Math.random() - 0.5) * 1200;
-
-        coracao.animate(
-        [
-            {
-                transform: "translate(0,0) scale(1)",
-                opacity: 1
-            },
-            {
-                transform:
-                `translate(${x}px, ${y}px) scale(0)`,
-
-                opacity: 0
+        const voo = borboleta.animate(keyframes, { duration:duracao, easing:"ease-out", fill:"forwards", delay:i*70 });
+        const trilha = setInterval(() => {
+            if(!borboleta.isConnected){
+                clearInterval(trilha);
+                return;
             }
-        ],
-        {
-            duration: 3500,
-            easing: "ease-out"
+
+            const pos = borboleta.getBoundingClientRect();
+            const limitesAtuais = camada.getBoundingClientRect();
+            const ponto = document.createElement("span");
+            ponto.className = "rastro-borboleta";
+            ponto.style.left = (pos.left + pos.width/2 - limitesAtuais.left) + "px";
+            ponto.style.top = (pos.top + pos.height/2 - limitesAtuais.top) + "px";
+            ponto.style.transform = direcao > 0 ? "translate(-100%,-50%)" : "translate(0,-50%)";
+            camada.appendChild(ponto);
+            ponto.addEventListener("animationend", () => ponto.remove(), { once:true });
+        }, 90);
+
+        voo.onfinish = () => {
+            clearInterval(trilha);
+            borboleta.remove();
+        };
+    }
+}
+
+function explosaoDeCoracoes(){
+    const camada = document.getElementById("borboletasExplosao");
+    const limites = camada.getBoundingClientRect();
+
+    for(let i=0; i<120; i++){
+        const coracao = document.createElement("div");
+        coracao.textContent = "❤️";
+        coracao.style.position = "absolute";
+        coracao.style.left = (limites.width/2) + "px";
+        coracao.style.top = (limites.height/2) + "px";
+        coracao.style.pointerEvents = "none";
+        coracao.style.fontSize = (Math.random()*25+15) + "px";
+        camada.appendChild(coracao);
+
+        const x = (Math.random()-.5) * 1600;
+        const y = (Math.random()-.5) * 1200;
+
+        const animacao = coracao.animate([
+            { transform:"translate(0,0) scale(1)", opacity:1 },
+            { transform:`translate(${x}px, ${y}px) scale(0)`, opacity:0 }
+        ], {
+            duration:duracaoExplosaoCoracoes,
+            easing:"ease-out",
+            fill:"forwards"
         });
 
-        setTimeout(() => {
-            coracao.remove();
-        }, 3500);
+        animacao.onfinish = () => coracao.remove();
     }
+
+    explodirBorboletas();
 }
     
 let indice = 0;
 let escritaCartaTimer = null;
+let cartaJaEscrita = false;
 
 const foto =
 document.getElementById("foto");
@@ -1047,6 +909,8 @@ function atualizar(){
 
         foto.src =
         momentos[indice].foto;
+        const angulosPolaroid = [-1.2, 1.1, -0.7, 1.4, -1.0];
+        document.getElementById("molduraFoto").style.transform = `rotate(${angulosPolaroid[indice]}deg)`;
 
         frase.innerHTML =
         momentos[indice].frase;
@@ -1077,8 +941,6 @@ function proximo(){
         .style.display="none";
 
         document.getElementById("cartaLayout").classList.add("visivel");
-
-        explosaoDeCoracoes();
         
         escreverCarta();
 
@@ -1137,6 +999,13 @@ function escreverCarta(){
         clearInterval(escritaCartaTimer);
     }
 
+    if(cartaJaEscrita){
+        texto.textContent = carta;
+        document.getElementById("btnSurpresa").style.display = "inline-block";
+        document.getElementById("botoesRetratos").style.display = "flex";
+        return;
+    }
+
     texto.textContent = "";
     document.getElementById("btnSurpresa").style.display = "none";
     document.getElementById("botoesRetratos").style.display = "none";
@@ -1149,13 +1018,14 @@ function escreverCarta(){
         if(pos >= carta.length){
             clearInterval(escritaCartaTimer);
             escritaCartaTimer = null;
+            cartaJaEscrita = true;
             document.getElementById("btnSurpresa").style.display = "inline-block";
             document.getElementById("botoesRetratos").style.display = "flex";
         }
     }, 40);
 }
     
-function iniciarRastro(elemento, emoji, animacao){
+function iniciarRastro(elemento, emoji, animacao, camadaRastro = document.body){
     const temporizador = setInterval(() => {
         if(!elemento.isConnected){
             clearInterval(temporizador);
@@ -1163,20 +1033,23 @@ function iniciarRastro(elemento, emoji, animacao){
         }
 
         const posicao = elemento.getBoundingClientRect();
+        const limitesCamada = camadaRastro === document.body
+            ? { left:0, top:0 }
+            : camadaRastro.getBoundingClientRect();
         const rastro = document.createElement("span");
         rastro.className = "rastro-emoji";
         rastro.textContent = emoji;
-        rastro.style.left = (posicao.left + posicao.width/2) + "px";
-        rastro.style.top = (animacao === "rastroNeve" ? posicao.top : posicao.bottom) + "px";
+        rastro.style.position = camadaRastro === document.body ? "fixed" : "absolute";
+        rastro.style.left = (posicao.left + posicao.width/2 - limitesCamada.left) + "px";
+        rastro.style.top = ((animacao === "rastroNeve" ? posicao.top : posicao.bottom) - limitesCamada.top) + "px";
         rastro.style.fontSize = (parseFloat(getComputedStyle(elemento).fontSize)*.55) + "px";
         rastro.style.animation = animacao + " 1.8s ease-out forwards";
-        document.body.appendChild(rastro);
+        camadaRastro.appendChild(rastro);
         rastro.addEventListener("animationend", () => rastro.remove(), { once:true });
     }, 350);
 
     elemento.addEventListener("animationend", () => clearInterval(temporizador), { once:true });
-}
-/* NEVE */
+}/* NEVE */
 
 const limiteNeve = 30;
 
