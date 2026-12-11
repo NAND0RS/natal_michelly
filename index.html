@@ -808,10 +808,10 @@ onclick="proximo()">
     function mostrarRetratos(lado){
     // Edite cada legenda abaixo para personalizar as quatro Polaroids.
     const retratos = [
-        { arquivo:"fotos/retrato1.jpg", legenda:"Uma lembrança que guardo com carinho ❤️" },
-        { arquivo:"fotos/retrato2.jpg", legenda:"Um momento nosso inesquecível ✨" },
-        { arquivo:"fotos/retrato3.jpg", legenda:"Meu sorriso favorito ❤️" },
-        { arquivo:"fotos/retrato4.jpg", legenda:"Mais uma memória para guardar 🎄" }
+        { arquivo:"fotos/retrato1.jpeg", legenda:"Uma lembrança que guardo com carinho ❤️" },
+        { arquivo:"fotos/retrato2.jpeg", legenda:"Um momento nosso inesquecível ✨" },
+        { arquivo:"fotos/retrato3.jpeg", legenda:"Meu sorriso favorito ❤️" },
+        { arquivo:"fotos/retrato4.jpeg", legenda:"Mais uma memória para guardar 🎄" }
     ];
 
     const inicio = lado === "esquerda" ? 0 : 2;
@@ -831,6 +831,13 @@ onclick="proximo()">
 }
 
 function voltarAoAlbum(){
+    if(escritaCartaTimer !== null){
+        clearInterval(escritaCartaTimer);
+        escritaCartaTimer = null;
+    }
+    document.getElementById("textoCarta").textContent = "";
+    document.getElementById("btnSurpresa").style.display = "none";
+    document.getElementById("botoesRetratos").style.display = "none";
     document.getElementById("cartaLayout").classList.remove("visivel");
     document.getElementById("album").style.display = "block";
 }
@@ -965,7 +972,7 @@ frase:"Meu lugar favorito sempre será ao seu lado."
 },
 
 {
-foto:"fotos/foto5.jpg",
+foto:"fotos/foto5.jpeg",
 frase:"Neste Natal, você continua sendo o melhor presente que a vida me deu. 🎄❤️"
 }
 
@@ -1021,6 +1028,7 @@ function explosaoDeCoracoes(){
 }
     
 let indice = 0;
+let escritaCartaTimer = null;
 
 const foto =
 document.getElementById("foto");
@@ -1123,33 +1131,28 @@ Feliz Natal, Michelly 🎄
 `;
 
 function escreverCarta(){
+    const texto = document.getElementById("textoCarta");
 
-    const texto =
-    document.getElementById("textoCarta");
+    if(escritaCartaTimer !== null){
+        clearInterval(escritaCartaTimer);
+    }
 
-    texto.innerHTML="";
+    texto.textContent = "";
+    document.getElementById("btnSurpresa").style.display = "none";
+    document.getElementById("botoesRetratos").style.display = "none";
 
-    let pos=0;
-
-    const intervalo=setInterval(()=>{
-
-        texto.innerHTML += carta.charAt(pos);
-
+    let pos = 0;
+    escritaCartaTimer = setInterval(() => {
+        texto.textContent += carta.charAt(pos);
         pos++;
 
-        if(pos>=carta.length){
-
-            clearInterval(intervalo);
-            
-            document
-            .getElementById("btnSurpresa")
-            .style.display="inline-block";
-
-            document.getElementById("botoesRetratos").style.display="flex";
-
+        if(pos >= carta.length){
+            clearInterval(escritaCartaTimer);
+            escritaCartaTimer = null;
+            document.getElementById("btnSurpresa").style.display = "inline-block";
+            document.getElementById("botoesRetratos").style.display = "flex";
         }
-
-    },40);
+    }, 40);
 }
     
 function iniciarRastro(elemento, emoji, animacao){
