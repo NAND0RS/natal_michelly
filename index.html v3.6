@@ -18,21 +18,24 @@
 }
 
 #controleMusica button{
+    display:grid;
+    place-items:center;
     width:38px;
     height:38px;
-    border:0;
-    border-radius:50%;
-    background:rgba(255,255,255,.9);
-    color:#333;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-    box-shadow:0 0 10px rgba(0,0,0,.25);
     padding:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    border:1px solid rgba(241,213,141,.72);
+    border-radius:50%;
+    background:rgba(255,250,240,.94);
+    color:#7d1822;
+    font-family:Georgia,serif;
+    font-size:18px;
+    font-weight:600;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:0 2px 7px rgba(0,0,0,.18);
+    transition:background .2s ease, transform .2s ease;
 }
+#controleMusica button:hover{background:#fffdf5;transform:scale(1.06)}
 
 #luzesNatal{
     position:fixed;
@@ -159,7 +162,7 @@ body{
     cursor:pointer;
 }
 
-.container{width:90%;max-width:700px;z-index:10}
+.container{position:relative;width:90%;max-width:700px;z-index:10}
 
 .card{
     padding:25px;
@@ -218,37 +221,82 @@ button:hover{transform:scale(1.05)}
     width:100%;
 }
 .carta-layout.visivel{display:flex}
-.carta-layout .carta{position:relative;display:block;flex:1;min-width:0}
-.carta-layout .carta h2{padding:0 36px}
+.carta-layout .carta{
+    position:relative;
+    display:block;
+    flex:1;
+    min-width:0;
+    color:#4b2420;
+    text-align:left;
+    background:linear-gradient(180deg,#fffdf8 0%,#fffaf0 100%);
+    border:1px solid #e9dfc8;
+    border-radius:8px 18px 18px 8px;
+    box-shadow:0 14px 36px rgba(0,0,0,.3);
+    backdrop-filter:none;
+}
+.carta-layout .carta h2{padding:0 38px;color:#7d1822;text-align:center}
+.carta-layout .carta p{color:#4b2420}
 
 .voltar-album{
     position:absolute;
     top:12px;
     left:12px;
+    display:grid;
+    place-items:center;
     width:40px;
     height:40px;
     min-height:40px;
     padding:0;
+    border:1px solid rgba(125,24,34,.28);
     border-radius:50%;
-    background:rgba(255,255,255,.95);
-    color:#333;
-    font-size:1.2rem;
-    box-shadow:0 2px 8px rgba(0,0,0,.22);
+    background:rgba(255,255,255,.42);
+    color:#7d1822;
+    font-family:Georgia,serif;
+    font-size:2rem;
+    line-height:1;
+    box-shadow:none;
 }
+.voltar-album:hover{background:#fffdf5}
 
-.carta-acoes{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
-#btnSurpresa{width:100%;max-width:320px;min-height:48px}
-.acesso-fotos{display:flex;width:100%;max-width:320px;gap:10px}
-.acesso-fotos button{
-    flex:1;
-    min-width:0;
-    min-height:44px;
-    padding:8px;
-    border-radius:14px;
-    background:#ffd700;
-    box-shadow:0 4px 12px rgba(0,0,0,.25);
-    font-size:1.25rem;
+.carta-acoes{
+    display:grid;
+    grid-template-columns:42px minmax(0,1fr) 42px;
+    align-items:center;
+    gap:8px;
+    width:100%;
+    margin-top:18px;
 }
+#btnSurpresa{
+    grid-column:2;
+    grid-row:1;
+    width:100%;
+    max-width:none;
+    min-height:48px;
+    border:1px solid rgba(125,24,34,.22);
+    background:#fffdf5;
+    color:#4b2420;
+    box-shadow:0 4px 12px rgba(75,36,32,.16);
+}
+.acesso-fotos{width:auto;max-width:none;gap:0}
+#botoesRetratos button{
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    min-height:40px;
+    padding:0;
+    border:1px solid rgba(125,24,34,.28);
+    border-radius:50%;
+    background:rgba(255,255,255,.42);
+    color:#7d1822;
+    font-family:Georgia,serif;
+    font-size:1.8rem;
+    line-height:1;
+    box-shadow:none;
+}
+#botoesRetratos button:first-child{grid-column:1;grid-row:1}
+#botoesRetratos button:last-child{grid-column:3;grid-row:1}
+#botoesRetratos button:hover{background:#fffdf5}
 
 .musica{background:#ff477e;color:white}
 .fade{animation:fade .8s}
@@ -356,13 +404,14 @@ button:hover{transform:scale(1.05)}
 @keyframes cairPolaroid{
     0%{transform:translate3d(0,-12vh,0) rotate(var(--rotacao));opacity:0}
     10%{opacity:.95}
-    100%{transform:translate3d(var(--deriva),115vh,0) rotate(calc(var(--rotacao) + 35deg));opacity:.85}
+    80%{transform:translate3d(calc(var(--deriva) * .8),140vh,0) rotate(calc(var(--rotacao) + 28deg));opacity:.95}
+    100%{transform:translate3d(var(--deriva),170vh,0) rotate(calc(var(--rotacao) + 35deg));opacity:0}
 }
 
 @media (max-width:600px){
     body{min-height:100vh;min-height:100dvh;height:auto;overflow-x:hidden;overflow-y:auto;align-items:flex-start;padding:58px 0 24px}
     #controleMusica{top:44px;right:12px;left:auto;gap:10px}
-    #controleMusica button{width:44px;height:44px;font-size:18px}
+    #controleMusica button{width:44px;height:44px;font-size:20px}
     #luzesNatal{height:38px}
     #luzesNatal::before{top:14px}
     #inicio{padding:16px;overflow-y:auto}
@@ -381,11 +430,10 @@ button:hover{transform:scale(1.05)}
     .carta-layout{gap:6px;align-items:stretch}
     .carta-layout .carta{padding:20px 12px}
     .carta-layout .carta p{font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
-    .carta-acoes{gap:9px;margin-top:16px}
-    #btnSurpresa{min-height:46px}
-    .acesso-fotos{gap:8px}
-    .acesso-fotos button{min-height:42px;font-size:1.1rem}
-    .voltar-album{top:10px;left:10px}
+    .carta-acoes{grid-template-columns:38px minmax(0,1fr) 38px;gap:7px;margin-top:16px}
+    #btnSurpresa{min-height:46px;padding:10px 6px;font-size:.9rem}
+    #botoesRetratos button{width:36px;height:36px;min-height:36px;font-size:1.6rem}
+    .voltar-album{top:10px;left:10px;width:36px;height:36px;min-height:36px}
     .retratos-conteudo{padding:16px 12px}
     .retratos-grade{gap:10px}
     .polaroid{padding:7px 7px 18px}
@@ -399,7 +447,6 @@ button:hover{transform:scale(1.05)}
     .polaroid-chuva img{height:clamp(100px,34vw,140px)}
     .polaroid-chuva figcaption{font-size:.65rem}
 }
-
 @media (max-width:360px){
     .botoes button{font-size:.88rem}
     .card{padding:18px 13px}
@@ -408,7 +455,303 @@ button:hover{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
-</style>
+
+/* Livro de lembranças */
+.livro-fluxo{
+    position:relative;
+    width:100%;
+    perspective:1500px;
+    transform-style:preserve-3d;
+}
+
+.pagina-livro{
+    position:relative;
+    z-index:1;
+    width:100%;
+    color:#4b2420;
+    border:1px solid rgba(115,74,42,.32);
+    border-left:12px solid #671c24;
+    border-radius:8px 18px 18px 8px;
+    background:linear-gradient(90deg,#ead9b7 0,#fffaf0 5%,#fffdf5 100%);
+    box-shadow:0 14px 36px rgba(0,0,0,.38), inset 10px 0 18px rgba(102,61,37,.12);
+    visibility:hidden;
+    opacity:0;
+    transition:opacity .5s ease;
+}
+
+.livro-fluxo.aberto .pagina-livro{visibility:visible;opacity:1}
+.pagina-livro h1{color:#7d1822}
+.pagina-livro .frase{color:#402a25}
+.pagina-livro .progresso{color:#8a5a13}
+
+.capa-livro{
+    position:absolute;
+    inset:0;
+    z-index:4;
+    width:100%;
+    min-height:100%;
+    padding:0;
+    overflow:hidden;
+    border:2px solid #d9b96a;
+    border-radius:10px 20px 20px 10px;
+    color:#ffe9ad;
+    background:linear-gradient(135deg,#174b35,#0d3528 55%,#082a21);
+    box-shadow:0 16px 40px rgba(0,0,0,.48), inset 11px 0 16px rgba(0,0,0,.3), inset 0 0 0 8px rgba(218,185,106,.16);
+    transform-origin:left center;
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    transition:transform .95s cubic-bezier(.2,.7,.2,1), opacity .5s;
+}
+
+.capa-livro::after{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px solid rgba(238,210,145,.68);
+    border-radius:5px 13px 13px 5px;
+    pointer-events:none;
+}
+
+.capa-lombada{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:0;
+    width:28px;
+    background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(231,196,112,.22),rgba(0,0,0,.15));
+    border-right:1px solid rgba(230,199,126,.55);
+}
+
+.capa-conteudo{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    padding:42px;
+    text-align:center;
+}
+
+.capa-conteudo strong{
+    color:#fff0c6;
+    font-family:Georgia,serif;
+    font-size:clamp(2.2rem,7vw,4rem);
+    line-height:1.25;
+    text-shadow:0 4px 12px rgba(0,0,0,.45);
+}
+
+.capa-decoracao{color:#e3c276;font-size:1.3rem;letter-spacing:.5rem}
+.capa-coracao{font-size:2.5rem}
+.capa-instrucao{font-size:1rem;letter-spacing:.08em;color:#e9d9b0}
+.livro-fluxo.aberto .capa-livro{transform:rotateY(-158deg)}
+.livro-fluxo.aberto .capa-livro:hover{transform:rotateY(-158deg)}
+.livro-fluxo:not(.aberto) .capa-livro:hover{transform:none}
+
+.contracapa{
+    display:none;
+    position:relative;
+    z-index:1;
+    width:100%;
+    min-height:520px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:25px;
+    padding:36px 24px;
+    overflow:hidden;
+    border:2px solid #d9b96a;
+    border-radius:10px 20px 20px 10px;
+    color:#ffe9ad;
+    background:linear-gradient(135deg,#174b35,#0d3528 55%,#082a21);
+    box-shadow:0 16px 40px rgba(0,0,0,.48), inset 11px 0 16px rgba(0,0,0,.3), inset 0 0 0 8px rgba(218,185,106,.16);
+    animation:revelaContracapa .65s ease both;
+}
+
+.contracapa::before{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px solid rgba(238,210,145,.68);
+    border-radius:5px 13px 13px 5px;
+    pointer-events:none;
+}
+
+.borboleta-presente{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+}
+
+.borboleta-grande{
+    position:relative;
+    z-index:1;
+    padding:0 8px;
+    color:inherit;
+    background:transparent;
+    font-size:clamp(6rem,25vw,10rem);
+    line-height:1;
+    filter:drop-shadow(0 10px 12px rgba(0,0,0,.38));
+    animation:borboletaPousada 2.2s ease-in-out infinite alternate;
+}
+
+.borboleta-grande:hover{transform:scale(1.03)}
+.borboleta-grande.voando{animation:borboletaVaiEmbora 1.35s cubic-bezier(.22,.8,.25,1) forwards}
+
+.borboleta-alfinete{
+    position:absolute;
+    top:22%;
+    z-index: 0;
+    color:#f2d78b;
+    font-size:1.6rem;
+    text-shadow:0 2px 5px rgba(0,0,0,.7);
+    pointer-events:none;
+}
+
+.borboleta-legenda{color:#e9d9b0;font-size:.9rem;letter-spacing:.06em}
+
+.abrir-carta{
+    position:relative;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .65s ease, transform .65s ease;
+    transform:translateY(0);
+    z-index:1;
+    min-height:52px;
+    padding:13px 25px;
+    border:1px solid #f1d58d;
+    border-radius:30px;
+    color:#44211a;
+    background:linear-gradient(#ffe8a8,#e5bd64);
+    box-shadow:0 6px 16px rgba(0,0,0,.3);
+    font-weight:700;
+}
+.abrir-carta.liberto{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+@keyframes borboletaPousada{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-8px)}}
+@keyframes borboletaVaiEmbora{to{transform:translate(120vw,-110vh) rotate(55deg) scale(.12);opacity:0}}
+@keyframes revelaContracapa{from{opacity:0;transform:rotateY(-18deg) scale(.96)}to{opacity:1;transform:rotateY(0) scale(1)}}
+@keyframes fechaPagina{to{opacity:0;transform:rotateY(-80deg) scale(.96)}}
+@keyframes livroSaiParaEsquerda{to{opacity:0;transform:translateX(-115vw) rotateY(12deg)}}
+@keyframes cartaEntraDaDireita{from{opacity:0;transform:translateX(110vw)}to{opacity:1;transform:translateX(0)}}
+
+.livro-fluxo.fechando{pointer-events:none}
+.livro-fluxo.fechando .pagina-livro{animation:fechaPagina .62s ease-in forwards}
+.livro-fluxo.saindo-esquerda{animation:livroSaiParaEsquerda .9s ease-in forwards}
+.carta-layout.entra-direita{position:absolute;inset:0;z-index:30;animation:cartaEntraDaDireita .9s cubic-bezier(.2,.75,.25,1) both}
+
+@media (max-width:600px){
+    .capa-conteudo{gap:15px;padding:30px}
+    .capa-livro::after,.contracapa::before{inset:13px}
+    .pagina-livro{border-left-width:8px;border-radius:6px 15px 15px 6px}
+    .pagina-livro h1{font-size:clamp(1.25rem,5.4vw,1.7rem)}
+    .contracapa{min-height:clamp(440px,68vh,600px);padding:28px 18px}
+    .abrir-carta{min-height:48px;padding:11px 20px;font-size:.95rem}
+}
+
+.conteudo-pagina{
+    min-height:0;
+    transform-origin:left center;
+    backface-visibility:hidden;
+    will-change:transform,opacity;
+}
+
+.conteudo-pagina.pagina-saindo-proxima{animation:conteudoSaiProxima .34s cubic-bezier(.45,0,.8,.45) both}
+.conteudo-pagina.pagina-entrando-proxima{animation:conteudoEntraProxima .52s cubic-bezier(.18,.72,.24,1) both}
+.conteudo-pagina.pagina-saindo-anterior{animation:conteudoSaiAnterior .34s cubic-bezier(.45,0,.8,.45) both}
+.conteudo-pagina.pagina-entrando-anterior{animation:conteudoEntraAnterior .52s cubic-bezier(.18,.72,.24,1) both}
+
+@keyframes conteudoSaiProxima{
+    to{opacity:0;filter:brightness(.9);transform:perspective(1100px) rotateY(-9deg) translateX(-24px)}
+}
+@keyframes conteudoEntraProxima{
+    from{opacity:0;filter:brightness(1.1);transform:perspective(1100px) rotateY(8deg) translateX(28px)}
+    to{opacity:1;filter:brightness(1);transform:perspective(1100px) rotateY(0) translateX(0)}
+}
+@keyframes conteudoSaiAnterior{
+    to{opacity:0;filter:brightness(.9);transform:perspective(1100px) rotateY(9deg) translateX(24px)}
+}
+@keyframes conteudoEntraAnterior{
+    from{opacity:0;filter:brightness(1.1);transform:perspective(1100px) rotateY(-8deg) translateX(-28px)}
+    to{opacity:1;filter:brightness(1);transform:perspective(1100px) rotateY(0) translateX(0)}
+}
+
+/* Um movimento de capa sobre a página dá o fechamento sem virar o livro inteiro. */
+.livro-fluxo.fechando .pagina-livro{animation:none}
+
+.pagina-livro::after{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    z-index:20;
+    border:2px solid #d9b96a;
+    border-radius:10px 20px 20px 10px;
+    background:linear-gradient(135deg,#174b35,#0d3528 55%,#082a21);
+    box-shadow:inset 11px 0 16px rgba(0,0,0,.3), inset 0 0 0 8px rgba(218,185,106,.16);
+    transform:rotateY(-158deg);
+    transform-origin:left center;
+    backface-visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+}
+
+.livro-fluxo.fechando .pagina-livro::after{animation:capaFechaPagina .62s cubic-bezier(.35,.05,.2,1) forwards}
+@keyframes capaFechaPagina{
+    0%{transform:rotateY(158deg);opacity:.25}
+    70%{opacity:1}
+    100%{transform:rotateY(0);opacity:1}
+}
+
+.pagina-livro .botoes{justify-content:space-between;align-items:center;margin-top:12px}
+.pagina-livro .botoes button{
+    display:grid;
+    place-items:center;
+    width:42px;
+    height:42px;
+    min-height:42px;
+    padding:0;
+    border:1px solid rgba(125,24,34,.28);
+    border-radius:50%;
+    color:#7d1822;
+    background:rgba(255,255,255,.42);
+    box-shadow:none;
+    font-family:Georgia,serif;
+    font-size:2rem;
+    line-height:1;
+}
+.pagina-livro .botoes button:hover{transform:translateY(-2px);background:#fffdf5}
+.pagina-livro .botoes button:disabled{opacity:.35;cursor:default;transform:none}
+
+@media (max-width:600px){
+    .pagina-livro .botoes button{width:38px;height:38px;min-height:38px;font-size:1.8rem}
+}
+
+/* Transições de entrada e voo da borboleta */
+#inicio{transition:transform .85s cubic-bezier(.65,0,.3,1),opacity .85s ease}
+#inicio.saindo-esquerda{transform:translateX(-110vw);opacity:0}
+.livro-fluxo.entrando-inicial{animation:livroEntraDaDireita .95s cubic-bezier(.2,.75,.25,1) both}
+@keyframes livroEntraDaDireita{
+    from{opacity:0;transform:translateX(110vw)}
+    to{opacity:1;transform:translateX(0)}
+}
+
+.contracapa{overflow:visible}
+.borboleta-grande.voando{animation:borboletaVaiEmbora 4.6s cubic-bezier(.4,.05,.2,1) forwards}
+@keyframes borboletaVaiEmbora{to{transform:translate(120vw,-110vh) rotate(55deg) scale(.12);opacity:0}}
+
+.rastro-estrela,.rastro-coracao-retorno,.coracao-retorno-livro{
+    position:fixed;
+    pointer-events:none;
+    line-height:1;
+}
+.rastro-estrela{z-index:100005;color:#ffe28a;text-shadow:0 0 8px rgba(255,225,130,.9)}
+.rastro-estrela-trajeto{z-index:100004}
+.rastro-coracao-retorno{z-index:100004;font-size:18px;filter:drop-shadow(0 1px 4px rgba(255,90,135,.7))}
+.coracao-retorno-livro{z-index:100006;font-size:clamp(28px,8vw,44px);filter:drop-shadow(0 4px 8px rgba(255,70,130,.55))}
+.borboleta-voo-overlay{position:fixed!important;z-index:100006!important;pointer-events:none!important;margin:0!important}</style>
 </head>
 <body>
     
@@ -419,15 +762,11 @@ button:hover{transform:scale(1.05)}
     
     <button
     id="btnPlayPause"
-    onclick="alternarMusica()">
-    ⏸️
-    </button>
+    onclick="alternarMusica()" aria-label="Pausar música" title="Pausar música">Ⅱ</button>
     
     <button
     id="btnReiniciar"
-    onclick="reiniciarMusica()">
-    ↺
-    </button>
+    onclick="reiniciarMusica()" aria-label="Reiniciar música" title="Reiniciar música">↻</button>
     
 </div>
 
@@ -466,10 +805,21 @@ class="container"
 id="conteudo"
 style="display:none;">
 
+<div id="livroFluxo" class="livro-fluxo">
+    <button id="capaLivro" class="capa-livro" type="button" onclick="abrirLivro()" aria-label="Abrir o livro de lembranças">
+        <span class="capa-lombada"></span>
+        <span class="capa-conteudo">
+            <span class="capa-decoracao">✦ ❄ ✦</span>
+            <strong>Feliz Natal,<br>Michelly</strong>
+            <span class="capa-coracao">❤️</span>
+            <span class="capa-instrucao">Toque para abrir</span>
+        </span>
+    </button>
 <div
-class="card"
+class="card pagina-livro"
 id="album">
 
+<div class="conteudo-pagina" id="conteudoPagina">
 <h1>🎄 Feliz Natal meu Amor ❤️</h1>
 
 <figure class="polaroid-album" id="molduraFoto">
@@ -485,23 +835,21 @@ id="frase">
 class="progresso"
 id="progresso">
 </div>
-
+</div>
 <div
 class="botoes">
 
 <button
 class="voltar"
-onclick="voltar()">
-
-⬅️ Voltar
+onclick="voltar()" aria-label="Página anterior">
+‹
 
 </button>
 
 <button
 class="proximo"
-onclick="proximo()">
-
-➡️ Próxima
+onclick="proximo()" aria-label="Próxima página">
+›
 
 </button>
 
@@ -509,18 +857,28 @@ onclick="proximo()">
 
 </div>
 
+<div class="contracapa" id="contracapa">
+    <div class="borboleta-presente">
+        <span class="borboleta-alfinete">✦</span>
+        <button id="borboletaCapa" class="borboleta-grande" type="button" aria-label="Soltar a borboleta" onclick="soltarBorboleta()">🦋</button>
+        <span class="borboleta-legenda">Toque na borboleta</span>
+    </div>
+    <button id="abrirCartaBtn" class="abrir-carta" type="button" onclick="abrirCartaDoLivro()">Ainda não acabou →</button>
+</div>
+</div>
+
 <div class="carta-layout" id="cartaLayout">
     <div class="card carta" id="carta">
-        <button class="voltar-album" type="button" aria-label="Voltar ao álbum de fotos" onclick="voltarAoAlbum()">←</button>
+        <button class="voltar-album" type="button" aria-label="Voltar ao álbum de fotos" title="Voltar ao livro" onclick="voltarAoAlbum()">‹</button>
         <h2>💌 Para Michelly</h2>
         <p id="textoCarta"></p>
         <div class="carta-acoes">
             <button id="btnSurpresa" style="display:none;" onclick="mostrarSurpresa()">
-                ❤️ Uma Última Surpresa ❤️
+                🎁 Uma Última Surpresa 🎁
             </button>
             <div class="acesso-fotos" id="botoesRetratos" style="display:none;">
-                <button type="button" aria-label="Ver os dois primeiros retratos" onclick="mostrarRetratos('esquerda')">←</button>
-                <button type="button" aria-label="Ver os dois últimos retratos" onclick="mostrarRetratos('direita')">→</button>
+                <button type="button" aria-label="Ver os dois primeiros retratos" onclick="mostrarRetratos('esquerda')">‹</button>
+                <button type="button" aria-label="Ver os dois últimos retratos" onclick="mostrarRetratos('direita')">›</button>
             </div>
         </div>
     </div>
@@ -601,15 +959,27 @@ onclick="proximo()">
 }
 
 function voltarAoAlbum(){
-    if(escritaCartaTimer !== null){
-        clearInterval(escritaCartaTimer);
-        escritaCartaTimer = null;
-    }
+    if(cartaTransicaoTimer !== null){ clearTimeout(cartaTransicaoTimer); cartaTransicaoTimer = null; }
+    if(escritaCartaTimer !== null){ clearInterval(escritaCartaTimer); escritaCartaTimer = null; }
     document.getElementById("textoCarta").textContent = "";
     document.getElementById("btnSurpresa").style.display = "none";
     document.getElementById("botoesRetratos").style.display = "none";
-    document.getElementById("cartaLayout").classList.remove("visivel");
+    const cartaLayout = document.getElementById("cartaLayout");
+    cartaLayout.classList.remove("visivel", "entra-direita");
+    cartaLayout.style.position = "";
+    cartaLayout.style.inset = "";
+
+    const livro = document.getElementById("livroFluxo");
+    livro.style.display = "block";
+    livro.classList.remove("aberto", "fechando", "saindo-esquerda", "entrando-inicial");
+    document.getElementById("capaLivro").style.display = "block";
     document.getElementById("album").style.display = "block";
+    document.getElementById("album").style.visibility = "hidden";
+    document.getElementById("contracapa").style.display = "none";
+    document.getElementById("abrirCartaBtn").classList.remove("liberto");
+    indice = 0;
+    atualizar();
+
 }
 
 function fecharRetratos(){
@@ -671,6 +1041,201 @@ function iniciarChuvaPolaroids(){
     intervaloChuvaPolaroids = setInterval(soltarPolaroid, 600);
 }
 
+function abrirLivro(){
+    const livro = document.getElementById("livroFluxo");
+    if(livro.classList.contains("aberto") || livro.classList.contains("abrindo")) return;
+    livro.classList.add("abrindo");
+    const capa = document.getElementById("capaLivro");
+    const album = document.getElementById("album");
+    const contracapa = document.getElementById("contracapa");
+    indice = 0;
+    atualizar();
+
+    livro.style.display = "block";
+    album.style.display = "block";
+    album.style.visibility = "visible";
+    contracapa.style.display = "none";
+    capa.style.display = "block";
+    livro.classList.remove("aberto", "fechando", "saindo-esquerda");
+    void livro.offsetWidth;
+    requestAnimationFrame(() => livro.classList.add("aberto"));
+    setTimeout(() => { capa.style.display = "none"; livro.classList.remove("abrindo"); }, 950);
+}
+
+function mostrarContracapa(){
+    const livro = document.getElementById("livroFluxo");
+    const album = document.getElementById("album");
+    const contracapa = document.getElementById("contracapa");
+    const borboleta = document.getElementById("borboletaCapa");
+    document.getElementById("abrirCartaBtn").classList.remove("liberto");
+    borboleta.classList.remove("voando");
+    borboleta.style.visibility = "visible";
+
+    livro.classList.add("fechando");
+    setTimeout(() => {
+        album.style.display = "none";
+        contracapa.style.display = "flex";
+        livro.classList.remove("aberto", "fechando");
+    }, 620);
+}
+
+function deslocamentoComCentro(x, y, escala){
+    const xCss = x < 0 ? `calc(-50% - ${Math.abs(x)}px)` : `calc(-50% + ${x}px)`;
+    const yCss = y < 0 ? `calc(-50% - ${Math.abs(y)}px)` : `calc(-50% + ${y}px)`;
+    return `translate(${xCss}, ${yCss}) scale(${escala})`;
+}
+
+function soltarRastroEstrela(x, y){
+    const estrela = document.createElement("span");
+    estrela.className = "rastro-estrela rastro-estrela-trajeto";
+    estrela.textContent = "✦";
+    estrela.style.left = x + "px";
+    estrela.style.top = y + "px";
+    estrela.style.fontSize = (Math.random()*10 + 9) + "px";
+    document.body.appendChild(estrela);
+
+    const animacao = estrela.animate([
+        { transform:"translate(-50%,-50%) scale(1) rotate(0deg)", opacity:.95 },
+        { transform:"translate(-50%,-50%) scale(.2) rotate(45deg)", opacity:0 }
+    ], { duration:1200, easing:"ease-out", fill:"forwards" });
+    animacao.onfinish = () => estrela.remove();
+}
+
+function soltarRastroCoracao(heart){
+    const caixa = heart.getBoundingClientRect();
+    const rastro = document.createElement("span");
+    rastro.className = "rastro-coracao-retorno";
+    rastro.textContent = "❤️";
+    rastro.style.left = (caixa.left + caixa.width/2) + "px";
+    rastro.style.top = (caixa.top + caixa.height/2) + "px";
+    document.body.appendChild(rastro);
+    const animacao = rastro.animate([
+        { transform:"translate(-50%,-50%) scale(.8)", opacity:.9 },
+        { transform:"translate(-50%,10px) scale(.2)", opacity:0 }
+    ], { duration:850, easing:"ease-out", fill:"forwards" });
+    animacao.onfinish = () => rastro.remove();
+}
+
+function explodirEstrelasNoBotao(botao, x, y){
+    const caixa = botao.getBoundingClientRect();
+    const raioX = caixa.width/2 + 12;
+    const raioY = caixa.height/2 + 12;
+    const quantidade = 24;
+    for(let i=0; i<quantidade; i++){
+        const estrela = document.createElement("span");
+        estrela.className = "rastro-estrela";
+        estrela.textContent = i % 4 === 0 ? "✧" : "✦";
+        estrela.style.left = x + "px";
+        estrela.style.top = y + "px";
+        estrela.style.fontSize = (11 + Math.random()*9) + "px";
+        document.body.appendChild(estrela);
+        const angulo = (Math.PI*2*i/quantidade) + (Math.random()-.5)*.25;
+        const dx = Math.cos(angulo)*(raioX + Math.random()*8);
+        const dy = Math.sin(angulo)*(raioY + Math.random()*8);
+        const voo = estrela.animate([
+            { transform:"translate(-50%,-50%) scale(.25) rotate(0deg)", opacity:1, offset:0 },
+            { transform:deslocamentoComCentro(dx*.72,dy*.72,1), opacity:.95, offset:.55 },
+            { transform:deslocamentoComCentro(dx,dy,.12), opacity:0, offset:1 }
+        ], { duration:560 + Math.random()*220, easing:"ease-out", fill:"forwards" });
+        voo.onfinish = () => estrela.remove();
+    }
+}
+
+function criarCoracaoNaSaida(x, y){
+    const botaoCarta = document.getElementById("abrirCartaBtn");
+    const caixaBotao = botaoCarta.getBoundingClientRect();
+    const destinoX = caixaBotao.left + caixaBotao.width/2;
+    const destinoY = caixaBotao.top + caixaBotao.height/2;
+    const deltaX = destinoX - x;
+    const deltaY = destinoY - y;
+    const heart = document.createElement("span");
+    heart.className = "coracao-retorno-livro";
+    heart.textContent = "❤️";
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    document.body.appendChild(heart);
+    const trailTimer = setInterval(() => {
+        if(!heart.isConnected){ clearInterval(trailTimer); return; }
+        soltarRastroCoracao(heart);
+    }, 150);
+    const viagem = heart.animate([
+        { transform:"translate(-50%,-50%) scale(.62)", opacity:1, offset:0 },
+        { transform:deslocamentoComCentro(deltaX*.5, deltaY*.5, 1.05), opacity:1, offset:.55 },
+        { transform:deslocamentoComCentro(deltaX, deltaY, .78), opacity:.95, offset:1 }
+    ], { duration:5600, easing:"ease-in-out", fill:"forwards" });
+    viagem.onfinish = () => {
+        clearInterval(trailTimer);
+        botaoCarta.classList.add("liberto");
+        explodirEstrelasNoBotao(botaoCarta, destinoX, destinoY);
+        const sumir = heart.animate([
+            { transform:deslocamentoComCentro(deltaX, deltaY, .78), opacity:1 },
+            { transform:deslocamentoComCentro(deltaX, deltaY, .35), opacity:0 }
+        ], { duration:180, easing:"ease-in", fill:"forwards" });
+        sumir.onfinish = () => heart.remove();
+    };
+}
+
+function soltarBorboleta(){
+    const borboleta = document.getElementById("borboletaCapa");
+    if(document.querySelector(".borboleta-voo-overlay")) return;
+
+    const caixa = borboleta.getBoundingClientRect();
+    const inicioX = caixa.left + caixa.width/2;
+    const inicioY = caixa.top + caixa.height/2;
+    const deltaX = window.innerWidth*1.2;
+    const deltaY = -window.innerHeight*1.1;
+    const tempoAteDireita = deltaX > 0 ? (window.innerWidth - inicioX)/deltaX : 1;
+    const tempoAteTopo = deltaY < 0 ? (0 - inicioY)/deltaY : 1;
+    const fracaoSaida = Math.max(0, Math.min(1, tempoAteDireita, tempoAteTopo));
+    const saidaX = inicioX + deltaX*fracaoSaida;
+    const saidaY = inicioY + deltaY*fracaoSaida;
+
+    // Uma cópia fixa permite manter a borboleta acima do rastro durante todo o voo.
+    const voo = borboleta.cloneNode(true);
+    voo.removeAttribute("id");
+    voo.classList.add("borboleta-voo-overlay");
+    voo.style.position = "fixed";
+    voo.style.left = caixa.left + "px";
+    voo.style.top = caixa.top + "px";
+    voo.style.width = caixa.width + "px";
+    voo.style.height = caixa.height + "px";
+    voo.style.padding = "0";
+    voo.style.fontSize = getComputedStyle(borboleta).fontSize;
+    voo.style.zIndex = "100006";
+    document.body.appendChild(voo);
+    borboleta.style.visibility = "hidden";
+    void voo.offsetWidth;
+    voo.classList.add("voando");
+
+    const estrelas = setInterval(() => {
+        if(!voo.isConnected){ clearInterval(estrelas); return; }
+        const pos = voo.getBoundingClientRect();
+        soltarRastroEstrela(pos.left + pos.width/2, pos.top + pos.height/2);
+    }, 105);
+
+    voo.addEventListener("animationend", () => {
+        clearInterval(estrelas);
+        voo.remove();
+        criarCoracaoNaSaida(saidaX, saidaY);
+    }, { once:true });
+}
+
+function abrirCartaDoLivro(){
+    const livro = document.getElementById("livroFluxo");
+    if(livro.classList.contains("saindo-esquerda") || cartaTransicaoTimer !== null) return;
+    const cartaLayout = document.getElementById("cartaLayout");
+    livro.classList.add("saindo-esquerda");
+    cartaLayout.classList.add("visivel", "entra-direita");
+    cartaTransicaoTimer = setTimeout(() => {
+        livro.style.display = "none";
+        livro.classList.remove("saindo-esquerda");
+        cartaLayout.classList.remove("entra-direita");
+        cartaLayout.style.position = "relative";
+        cartaLayout.style.inset = "auto";
+        cartaTransicaoTimer = null;
+        escreverCarta();
+    }, 900);
+}
 function mostrarSurpresa(){
     document.getElementById("surpresaFinal").style.display = "flex";
     explosaoDeCoracoes();
@@ -709,29 +1274,21 @@ window.onload = function(){
     
 /* TELA INICIAL */
 
-document
-.getElementById("abrirBtn")
-.addEventListener("click",()=>{
+document.getElementById("abrirBtn").addEventListener("click", () => {
+    document.getElementById("musica").play();
 
-    document
-    .getElementById("musica")
-    .play();
-    
-    const inicio =
-    document.getElementById("inicio");
+    const inicio = document.getElementById("inicio");
+    const conteudo = document.getElementById("conteudo");
+    const livro = document.getElementById("livroFluxo");
 
-    inicio.style.opacity="0";
+    conteudo.style.display = "block";
+    livro.classList.add("entrando-inicial");
+    requestAnimationFrame(() => inicio.classList.add("saindo-esquerda"));
 
-    setTimeout(()=>{
-
-        inicio.style.display="none";
-
-        document
-        .getElementById("conteudo")
-        .style.display="block";
-
-    },800);
-
+    setTimeout(() => {
+        inicio.style.display = "none";
+        livro.classList.remove("entrando-inicial");
+    }, 950);
 });
 
 
@@ -741,7 +1298,9 @@ window.addEventListener("load", () => {
     const botao = document.getElementById("btnPlayPause");
     musica.play().catch(() => {
         // Alguns navegadores bloqueiam autoplay com áudio; o botão continua disponível.
-        botao.innerHTML = "▶️";
+        botao.textContent = "▶";
+        botao.setAttribute("aria-label", "Continuar música");
+        botao.title = "Continuar música";
     });
 });
 function alternarMusica(){
@@ -754,11 +1313,15 @@ function alternarMusica(){
 
     if(musica.paused){
         musica.play();
-        botao.innerHTML = "⏸️";
+        botao.textContent = "Ⅱ";
+        botao.setAttribute("aria-label", "Pausar música");
+        botao.title = "Pausar música";
 
     }else{
         musica.pause();
-        botao.innerHTML = "▶️";
+        botao.textContent = "▶";
+        botao.setAttribute("aria-label", "Continuar música");
+        botao.title = "Continuar música";
     }
 }
 
@@ -770,7 +1333,7 @@ function reiniciarMusica(){
     
     document
     .getElementById("btnPlayPause")
-    .innerHTML = "⏸️";
+    .textContent = "Ⅱ";
 
 }
     
@@ -794,7 +1357,7 @@ frase:"Você transformou momentos simples em memórias inesquecíveis."
 },
 
 {
-foto:"fotos/foto4.jpeg",
+foto:"fotos/foto4.jpg",
 frase:"Meu lugar favorito sempre será ao seu lado."
 },
 
@@ -889,7 +1452,9 @@ function explosaoDeCoracoes(){
 }
     
 let indice = 0;
+let transicaoPaginaAtiva = false;
 let escritaCartaTimer = null;
+let cartaTransicaoTimer = null;
 let cartaJaEscrita = false;
 
 const foto =
@@ -902,60 +1467,74 @@ const progresso =
 document.getElementById("progresso");
 
 function atualizar(){
+    foto.src = momentos[indice].foto;
+    const angulosPolaroid = [-1.2, 1.1, -0.7, 1.4, -1.0];
+    document.getElementById("molduraFoto").style.transform = `rotate(${angulosPolaroid[indice]}deg)`;
+    frase.textContent = momentos[indice].frase;
+    progresso.textContent = `${indice+1} de ${momentos.length}`;
 
-    foto.classList.remove("fade");
-
-    setTimeout(()=>{
-
-        foto.src =
-        momentos[indice].foto;
-        const angulosPolaroid = [-1.2, 1.1, -0.7, 1.4, -1.0];
-        document.getElementById("molduraFoto").style.transform = `rotate(${angulosPolaroid[indice]}deg)`;
-
-        frase.innerHTML =
-        momentos[indice].frase;
-
-        progresso.innerHTML =
-        `${indice+1} de ${momentos.length}`;
-
-        foto.classList.add("fade");
-
-    },100);
-
+    const botaoVoltarPagina = document.querySelector("#album .voltar");
+    botaoVoltarPagina.disabled = false;
+    botaoVoltarPagina.setAttribute("aria-label", indice === 0 ? "Fechar o livro e mostrar a capa" : "Página anterior");
+    botaoVoltarPagina.title = indice === 0 ? "Fechar o livro" : "Página anterior";
 }
 
-function proximo(){
+function mudarPagina(direcao){
+    if(transicaoPaginaAtiva) return;
 
-    if(indice < momentos.length-1){
+    if(direcao > 0 && indice === momentos.length-1){
+        mostrarContracapa();
+        return;
+    }
+    if(direcao < 0 && indice === 0) return;
 
-        indice++;
+    transicaoPaginaAtiva = true;
+    const conteudoPagina = document.getElementById("conteudoPagina");
+    const controles = document.querySelectorAll("#album .botoes button");
+    controles.forEach(botao => botao.disabled = true);
 
+    const classeSaida = direcao > 0 ? "pagina-saindo-proxima" : "pagina-saindo-anterior";
+    const classeEntrada = direcao > 0 ? "pagina-entrando-proxima" : "pagina-entrando-anterior";
+    conteudoPagina.classList.remove("pagina-saindo-proxima", "pagina-saindo-anterior", "pagina-entrando-proxima", "pagina-entrando-anterior");
+    conteudoPagina.classList.add(classeSaida);
+
+    setTimeout(() => {
+        indice += direcao;
+        conteudoPagina.classList.remove(classeSaida);
         atualizar();
+        void conteudoPagina.offsetWidth;
+        conteudoPagina.classList.add(classeEntrada);
 
-    }
-
-    else{
-
-        document
-        .getElementById("album")
-        .style.display="none";
-
-        document.getElementById("cartaLayout").classList.add("visivel");
-        
-        escreverCarta();
-
-    }
+        setTimeout(() => {
+            conteudoPagina.classList.remove(classeEntrada);
+            controles.forEach(botao => botao.disabled = false);
+            document.querySelector("#album .voltar").disabled = false;
+            transicaoPaginaAtiva = false;
+        }, 540);
+    }, 350);
 }
 
+function fecharLivroParaCapa(){
+    if(transicaoPaginaAtiva) return;
+    transicaoPaginaAtiva = true;
+    const livro = document.getElementById("livroFluxo");
+    const album = document.getElementById("album");
+    const capa = document.getElementById("capaLivro");
+    livro.classList.add("fechando");
+    setTimeout(() => {
+        indice = 0;
+        atualizar();
+        album.style.visibility = "hidden";
+        capa.style.display = "block";
+        livro.classList.remove("aberto", "fechando");
+        transicaoPaginaAtiva = false;
+    }, 620);
+}
+
+function proximo(){mudarPagina(1)}
 function voltar(){
-
-    if(indice>0){
-
-        indice--;
-
-        atualizar();
-
-    }
+    if(indice === 0){ fecharLivroParaCapa(); return; }
+    mudarPagina(-1);
 }
 
 atualizar();
@@ -1002,7 +1581,7 @@ function escreverCarta(){
     if(cartaJaEscrita){
         texto.textContent = carta;
         document.getElementById("btnSurpresa").style.display = "inline-block";
-        document.getElementById("botoesRetratos").style.display = "flex";
+        document.getElementById("botoesRetratos").style.display = "contents";
         return;
     }
 
@@ -1020,7 +1599,7 @@ function escreverCarta(){
             escritaCartaTimer = null;
             cartaJaEscrita = true;
             document.getElementById("btnSurpresa").style.display = "inline-block";
-            document.getElementById("botoesRetratos").style.display = "flex";
+            document.getElementById("botoesRetratos").style.display = "contents";
         }
     }, 40);
 }
