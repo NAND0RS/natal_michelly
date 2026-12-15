@@ -774,6 +774,8 @@ button:hover{transform:scale(1.05)}
 <audio id="musica" loop autoplay>
     <source src="musicas/Heaven.mp3" type="audio/mpeg">
 </audio>
+<audio id="somBorboleta" preload="auto"><source src="musicas/borboleta.mp3" type="audio/mpeg"></audio>
+<audio id="somCoracao" preload="auto"><source src="musicas/Cora%C3%A7%C3%A3o.mp3" type="audio/mpeg"></audio>
     
 <div id="inicio">
 
@@ -1141,7 +1143,21 @@ function explodirEstrelasNoBotao(botao, x, y){
     }
 }
 
+function tocarEfeito(id){
+    const som = document.getElementById(id);
+    som.pause();
+    som.currentTime = 0;
+    som.loop = true;
+    som.play().catch(() => {});
+}
+
+function pararEfeito(id){
+    const som = document.getElementById(id);
+    som.pause();
+    som.currentTime = 0;
+}
 function criarCoracaoNaSaida(x, y){
+    tocarEfeito("somCoracao");
     const botaoCarta = document.getElementById("abrirCartaBtn");
     const caixaBotao = botaoCarta.getBoundingClientRect();
     const destinoX = caixaBotao.left + caixaBotao.width/2;
@@ -1171,13 +1187,17 @@ function criarCoracaoNaSaida(x, y){
             { transform:deslocamentoComCentro(deltaX, deltaY, .78), opacity:1 },
             { transform:deslocamentoComCentro(deltaX, deltaY, .35), opacity:0 }
         ], { duration:180, easing:"ease-in", fill:"forwards" });
-        sumir.onfinish = () => heart.remove();
+        sumir.onfinish = () => {
+            pararEfeito("somCoracao");
+            heart.remove();
+        };
     };
 }
 
 function soltarBorboleta(){
     const borboleta = document.getElementById("borboletaCapa");
     if(document.querySelector(".borboleta-voo-overlay")) return;
+    tocarEfeito("somBorboleta");
 
     const caixa = borboleta.getBoundingClientRect();
     const inicioX = caixa.left + caixa.width/2;
@@ -1216,6 +1236,7 @@ function soltarBorboleta(){
     voo.addEventListener("animationend", () => {
         clearInterval(estrelas);
         voo.remove();
+        pararEfeito("somBorboleta");
         criarCoracaoNaSaida(saidaX, saidaY);
     }, { once:true });
 }
